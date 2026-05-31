@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<link rel="icon" href="img/favela-beats-logo.png" type="image/png">
+
+<meta name="description"
+content="Ouça Rap Nacional, Hip Hop Internacional, Trap e R&B 24 horas por dia. Radio Favela Beats, a rádio da cultura urbana brasileira.">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Radio Favela Beats | Rap Nacional, Hip Hop, Trap e R&B 24 Horas</title>
+
+<link rel="stylesheet" href="css/style.css?v=20260531-7">
+
+<meta name="theme-color" content="#9DFF00">
+
+</head>
+
+<body>
+<div class="zoom-wrapper">
+    <!-- <h1>
+Radio Favela Beats - Rap Nacional, Hip Hop e R&B 24 Horas
+</h1> -->
+<div class="logo"> <img
+                       src="img/favela-beats-logo.png" 
+                       class="logotopo">
+                    </div>
+
+<div id="coverart">
+<img id="coverArt"
+     src="img/cover-default.png"
+     alt="Album Cover"
+     class="cover-art default-cover">
+</div>
+<div id="music">
+        <span class="music-icon">🎵</span>
+        <span class="music-text">Carregando...</span>
+    </div>
+<div class="player">
+
+<div class="stream-label">
+    Escolha a qualidade do áudio
+</div>
+    
+<div class="stream-buttons">
+
+        <button class="stream-btn"
+            onclick="setStream(this, '/radio.mp3')">
+            MP3 256K
+        </button>
+
+        <button class="stream-btn"
+            onclick="setStream(this, '/radio192.aac')">
+            192K AAC
+        </button>
+
+        <button class="stream-btn"
+            onclick="setStream(this, '/radio128.aac')">
+            128K AAC
+        </button>
+
+        <button class="stream-btn"
+            onclick="setStream(this, '/radio64.aac')">
+            64K AAC+
+        </button>
+
+    </div>
+
+    <audio
+        id="player"
+        controls
+        preload="metadata"
+        playsinline>
+    </audio>
+
+<div class="volume-container">
+
+    <div class="volume-label">
+
+        <span>🔊 Volume</span>
+
+        <span id="volumeValue">100%</span>
+
+    </div>
+
+    <input
+        type="range"
+        min="0"
+        max="100"
+        value="100"
+        class="volume-slider"
+        id="volumeSlider">
+
+</div>
+
+    <div class="listeners" id="listeners">
+        🎧 Ouvintes ao vivo: --
+    </div>
+
+    <button class="share-btn"
+        onclick="shareRadio()">
+
+        📲 Compartilhar Rádio
+
+    </button>
+
+    <div class="status">
+        Radio Favela Beats — Hip Hop, Rap, Trap e R&B 24 Horas
+    </div>
+
+</div>
+
+<script src="js/app-cover-safe.js?v=20260531-12"></script>
+</div>
+</body>
+</html>
+

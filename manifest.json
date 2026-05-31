@@ -1,0 +1,22 @@
+{
+    "name":"Radio Favela Beats",
+    "short_name":"Favela Beats",
+    "description":"Radio Favela Beats - Hip Hop, Rap, Trap e R&B 24 horas.",
+    "start_url":"/",
+    "scope":"/",
+    "display":"standalone",
+    "background_color":"#010105",
+    "theme_color":"#9DFF00",
+    "icons":[
+        {
+            "src":"img/favela-beats-logo.png",
+            "sizes":"192x192",
+            "type":"image/png"
+        },
+        {
+            "src":"img/favela-beats-logo.png",
+            "sizes":"512x512",
+            "type":"image/png"
+        }
+    ]
+}
