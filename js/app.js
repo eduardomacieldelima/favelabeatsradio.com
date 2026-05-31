@@ -33,16 +33,44 @@ let metadataFails = 0;
 
 let reconnectTimer = null;
 let reconnectAttempts = 0;
+let serviceWorkerReady = Promise.resolve(false);
+
+function waitForServiceWorkerController(){
+
+    if(navigator.serviceWorker.controller){
+        return Promise.resolve(true);
+    }
+
+    return new Promise(resolve => {
+
+        const timeout =
+            setTimeout(() => {
+                resolve(Boolean(navigator.serviceWorker.controller));
+            }, 3000);
+
+        navigator.serviceWorker.addEventListener(
+            "controllerchange",
+            () => {
+                clearTimeout(timeout);
+                resolve(true);
+            },
+            {once:true}
+        );
+    });
+}
 
 if("serviceWorker" in navigator){
 
-    navigator.serviceWorker
-        .getRegistrations()
-        .then(registrations => {
-            registrations.forEach(registration =>
-                registration.unregister());
+    serviceWorkerReady = navigator.serviceWorker
+        .register("/sw.js?v=20260531-13", {
+            updateViaCache:"none"
         })
-        .catch(() => {});
+        .then(registration => {
+            registration.update();
+            return navigator.serviceWorker.ready;
+        })
+        .then(waitForServiceWorkerController)
+        .catch(() => false);
 }
 
 function stopStream(){
@@ -236,8 +264,6 @@ async function updateMetadata(){
 
         metadataFails = 0;
 
-        scheduleCoverUpdate(250);
-
         if(title !== lastTitle){
 
             lastTitle = title;
@@ -294,6 +320,7 @@ setInterval(() => {
 }, 5000);
 
 const defaultCoverSrc = "img/cover-default.png";
+let currentCoverObjectUrl = "";
 let lastCoverMode = "default";
 let coverUpdateTimer = null;
 
@@ -301,6 +328,15 @@ function setDefaultCover(){
 
     const cover =
         document.getElementById("coverArt");
+
+    if(lastCoverMode === "default"){
+        return;
+    }
+
+    if(currentCoverObjectUrl){
+        URL.revokeObjectURL(currentCoverObjectUrl);
+        currentCoverObjectUrl = "";
+    }
 
     cover.src = defaultCoverSrc;
 
@@ -319,26 +355,56 @@ function scheduleCoverUpdate(delay = 1500){
         setTimeout(updateCover, delay);
 }
 
-function updateCover(){
+async function updateCover(){
 
-    const cover =
-        document.getElementById("coverArt");
+    try{
 
-    const coverUrl =
-        "/cover.jpg?t=" + Date.now();
+        const coverProxyReady =
+            await serviceWorkerReady;
 
-    cover.onload = () => {
+        if(!coverProxyReady || !navigator.serviceWorker.controller){
+            setDefaultCover();
+            return;
+        }
+
+        const response =
+            await fetch("/cover.jpg?t=" + Date.now(), {
+                cache:"no-store"
+            });
+
+        if(!response.ok){
+            setDefaultCover();
+            return;
+        }
+
+        const blob =
+            await response.blob();
+
+        if(!blob.type.startsWith("image/")){
+            setDefaultCover();
+            return;
+        }
+
+        const cover =
+            document.getElementById("coverArt");
+
+        if(currentCoverObjectUrl){
+            URL.revokeObjectURL(currentCoverObjectUrl);
+        }
+
+        currentCoverObjectUrl =
+            URL.createObjectURL(blob);
+
+        cover.src = currentCoverObjectUrl;
+
         cover.classList.remove("default-cover");
+
         lastCoverMode = "live";
-    };
 
-    cover.onerror = () => {
-        cover.onload = null;
-        cover.onerror = null;
+    }catch(e){
+
         setDefaultCover();
-    };
-
-    cover.src = coverUrl;
+    }
 }
 
 
