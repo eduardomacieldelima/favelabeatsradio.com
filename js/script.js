@@ -200,6 +200,27 @@ async function shareRadio(){
     );
 }
 
+function checkMusicScroll(){
+
+    const text =
+        document.querySelector(".music-text");
+
+    const windowBox =
+        document.querySelector(".music-window");
+
+    if(!text || !windowBox){
+        return;
+    }
+
+    text.classList.remove("scrolling");
+
+    if(text.scrollWidth >
+       windowBox.clientWidth){
+
+        text.classList.add("scrolling");
+    }
+}
+
 async function updateMetadata(){
 
     if(metadataBusy){
@@ -269,9 +290,15 @@ async function updateMetadata(){
 
             lastTitle = title;
 
+            // document.getElementById("music").innerHTML =
+            //     '<span class="music-icon">🎵</span><span class="music-text">' + title + '</span>';
             document.getElementById("music").innerHTML =
-                '<span class="music-icon">🎵</span><span class="music-text">' + title + '</span>';
-
+                '<span class="music-icon">🎵</span>' +
+                '<div class="music-window">' +
+                '<span class="music-text">' +
+                title +
+                '</span>' +
+                '</div>';
             scheduleCoverUpdate();
         }
 
@@ -281,9 +308,16 @@ async function updateMetadata(){
 
         if(metadataFails >= 3){
 
-            document.getElementById("music")
-                .innerHTML =
-                '<span class="music-icon">🎵</span> <span class="music-text">Reconectando...</span>';
+            // document.getElementById("music")
+            //     .innerHTML =
+            //     '<span class="music-icon">🎵</span> <span class="music-text">Reconectando...</span>';
+            document.getElementById("music").innerHTML =
+                '<span class="music-icon">🎵</span>' +
+                '<div class="music-window">' +
+                '<span class="music-text">' +
+                "Reconectando..." +
+                '</span>' +
+                '</div>';
         }
 
     }finally{
@@ -368,6 +402,8 @@ function scheduleCoverUpdate(delay = 1500){
     coverUpdateTimer =
         setTimeout(updateCover, delay);
 }
+
+setTimeout(checkMusicScroll, 100);
 
 async function updateCover(){
 
