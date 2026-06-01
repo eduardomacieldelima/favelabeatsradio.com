@@ -1,5 +1,6 @@
-const player = document.getElementById("player");
-
+console.log("SCRIPT CARREGADO");                                                                           
+const player = document.getElementById("player");                                                          
+                                                                                                           
 
 const volumeSlider =
     document.getElementById("volumeSlider");
@@ -310,6 +311,8 @@ window.addEventListener("online", () => {
 
 updateMetadata();
 
+updateCover();
+
 setInterval(() => {
 
     if(!document.hidden){
@@ -319,8 +322,17 @@ setInterval(() => {
 
 }, 5000);
 
-const defaultCoverSrc = "img/cover-default.png";
-let currentCoverObjectUrl = "";
+setInterval(() => {
+
+    if(!document.hidden){
+
+        updateCover();
+    }
+
+}, 10000);
+
+
+const defaultCoverSrc = "/img/cover-default.png";
 let lastCoverMode = "default";
 let coverUpdateTimer = null;
 
@@ -347,6 +359,8 @@ function setDefaultCover(){
 
 setDefaultCover();
 
+updateCover();
+
 function scheduleCoverUpdate(delay = 1500){
 
     clearTimeout(coverUpdateTimer);
@@ -357,56 +371,34 @@ function scheduleCoverUpdate(delay = 1500){
 
 async function updateCover(){
 
-    try{
+    const cover =
+        document.getElementById("coverArt");
 
-        const coverProxyReady =
-            await serviceWorkerReady;
+    const testImage = new Image();
 
-        if(!coverProxyReady || !navigator.serviceWorker.controller){
-            setDefaultCover();
-            return;
-        }
+    const newSrc =
+        "/cover.jpg?t=" + Date.now();
 
-        const response =
-            await fetch("/cover.jpg?t=" + Date.now(), {
-                cache:"no-store"
-            });
+    testImage.onload = function(){
 
-        if(!response.ok){
-            setDefaultCover();
-            return;
-        }
-
-        const blob =
-            await response.blob();
-
-        if(!blob.type.startsWith("image/")){
-            setDefaultCover();
-            return;
-        }
-
-        const cover =
-            document.getElementById("coverArt");
-
-        if(currentCoverObjectUrl){
-            URL.revokeObjectURL(currentCoverObjectUrl);
-        }
-
-        currentCoverObjectUrl =
-            URL.createObjectURL(blob);
-
-        cover.src = currentCoverObjectUrl;
+        cover.src = newSrc;
 
         cover.classList.remove("default-cover");
 
         lastCoverMode = "live";
+    };
 
-    }catch(e){
+    testImage.onerror = function(){
 
-        setDefaultCover();
-    }
+        cover.src = defaultCoverSrc;
+
+        cover.classList.add("default-cover");
+
+        lastCoverMode = "default";
+    };
+
+    testImage.src = newSrc;
 }
-
 
 async function reconnectStream(){
 
