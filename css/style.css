@@ -79,7 +79,25 @@ h1{
     margin-right:auto;
 }
 
+
 #music{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    gap:8px;
+
+    width:100%;
+    max-width:440px;
+
+    margin:22px auto 15px auto;
+
+    overflow:hidden;
+
+    min-height:55px;
+}
+
+/* #music{
     display:flex;
     align-items:flex-start;
     justify-content:center;
@@ -94,7 +112,7 @@ h1{
     transition:opacity 0.3s;
     margin-top:22px;
     margin-bottom:15px;
-}
+} */
 
 .music-icon{
     font-size:43px;
@@ -102,11 +120,44 @@ h1{
     flex:0 0 auto;
 }
 
-.music-text{
+
+/* .music-text{
     display:inline-block;
     align-items:center;
     min-width:0;
     overflow-wrap:anywhere;
+} */
+
+.music-text{
+
+    display:inline-block;
+
+    color:#ffd400;
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+    flex:1;
+
+    min-width:0;
+
+    font-size:21px;
+
+    font-weight:700;
+}
+
+.music-window{
+
+    flex:1;
+
+    overflow:hidden;
+
+    white-space:nowrap;
+
+    position:relative;
 }
 
 .player{
@@ -471,4 +522,36 @@ td{
     table{
         font-size:19px;
     }
+}
+
+@keyframes musicScroll {
+
+    0%{
+        transform:translateX(0);
+    }
+
+    10%{
+        transform:translateX(0);
+    }
+
+    90%{
+        transform:translateX(
+            calc(-100% + 100%)
+        );
+    }
+
+    100%{
+        transform:translateX(
+            calc(-100% + 100%)
+        );
+    }
+}
+
+.music-text.scrolling{
+
+    animation:
+        musicScroll
+        12s
+        linear
+        infinite;
 }
