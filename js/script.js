@@ -1,3 +1,4 @@
+console.log("SCRIPT INICIADO", Date.now());
 console.log("SCRIPT CARREGADO");                                                                           
 const player = document.getElementById("player");                                                          
                                                                                                            
@@ -11,23 +12,37 @@ player.volume = 1;
 
 volumeSlider.addEventListener("input", () => {
 
-    const volume =
+    const sliderValue =
         volumeSlider.value / 100;
+
+    const volume =
+        Math.pow(sliderValue, 2);
 
     player.volume = volume;
 
     volumeValue.innerText =
         volumeSlider.value + "%";
 
-volumeSlider.style.background =
+    volumeSlider.style.background =
         `linear-gradient(to right, #9DFF00 ${volumeSlider.value}%, #33333300 ${volumeSlider.value}%)`;
 
 });
 
 
+// =========================================================
+// CONFIGURAÇÃO DA METADATA
+// =========================================================
+
+const ENABLE_METADATA_PREFIX = true;
+const ENABLE_METADATA_SUFFIX = true;
+
+const METADATA_PREFIX = "🎵 Tocando agora >> ";
+const METADATA_SUFFIX = " >> Favela Beats Radio <<";
+
 let currentStream = "";
 let pausedStream = "";
-
+let manualStop = false;
+let streamPlaying = false;
 let lastTitle = "";
 let metadataBusy = false;
 let metadataFails = 0;
@@ -35,6 +50,8 @@ let metadataFails = 0;
 let reconnectTimer = null;
 let reconnectAttempts = 0;
 let serviceWorkerReady = Promise.resolve(false);
+
+let reconnectInProgress = false;
 
 function waitForServiceWorkerController(){
 
@@ -76,6 +93,12 @@ if("serviceWorker" in navigator){
 
 function stopStream(){
 
+    console.log("[STOP STREAM]");
+
+    manualStop = true;
+
+    clearTimeout(reconnectTimer);
+
     player.pause();
 
     player.removeAttribute("src");
@@ -92,7 +115,8 @@ function stopStream(){
 
 
 async function setStream(button, url){
-
+    console.log("[SETSTREAM]", url);
+    manualStop = false;
     // se clicou no mesmo → stop
     if(currentStream === url){
         stopStream();
@@ -214,10 +238,25 @@ function checkMusicScroll(){
 
     text.classList.remove("scrolling");
 
-    if(text.scrollWidth >
-       windowBox.clientWidth){
+    const distance =
+        text.scrollWidth -
+        windowBox.clientWidth;
+
+    if(distance > 0){
+
+        text.style.setProperty(
+            "--scroll-distance",
+            distance + "px"
+        );
 
         text.classList.add("scrolling");
+
+    }else{
+
+        text.style.removeProperty(
+            "--scroll-distance"
+        );
+
     }
 }
 
@@ -241,7 +280,7 @@ async function updateMetadata(){
 
         const response = await fetch(
 
-            "/status-json.xsl?t=" + Date.now(),
+            "/hls/metadata/current.json?t=" + Date.now(),
 
             {
                 cache:"no-store",
@@ -256,29 +295,57 @@ async function updateMetadata(){
         clearTimeout(timeout);
 
         if(!response.ok){
-            throw new Error("Icecast offline");
+            throw new Error("Metadata offline");
         }
 
-        const data = await response.json();
+        const current = await response.json();
 
-        let sources = data.icestats.source;
+        const title =
+            current.stream_title?.trim() ||
+            "Dj. Duguetto no BITs";
+
+        let displayTitle = title;
+
+        if (ENABLE_METADATA_PREFIX) {
+            displayTitle = METADATA_PREFIX + displayTitle;
+        }
+
+        if (ENABLE_METADATA_SUFFIX) {
+            displayTitle += METADATA_SUFFIX;
+        }
+
+
+        const statusResponse = await fetch(
+
+            "/status-json.xsl?t=" + Date.now(),
+
+            {
+                cache:"no-store",
+
+                headers:{
+                    "Cache-Control":"no-cache"
+                }
+            }
+        );
+
+        const statusData = await statusResponse.json();
+
+        let sources = statusData.icestats.source;
 
         if(!Array.isArray(sources)){
             sources = [sources];
         }
 
-        const mp3Source = sources.find(s =>
-    s.listenurl &&
-    s.listenurl.includes("radio.mp3")
-);
-
-        const title =
-            mp3Source?.title?.trim() ||
-            "Dj. Duguetto no BITs";
 
         const totalListeners =
-            sources.reduce((acc, s) =>
-                acc + (s.listeners || 0), 0);
+            currentStream
+                ? (
+                    sources.find(s =>
+                        s.listenurl &&
+                        s.listenurl.includes(currentStream)
+                    )?.listeners || 0
+                )
+                : 0;
 
         document.getElementById("listeners")
             .innerText =
@@ -296,10 +363,12 @@ async function updateMetadata(){
                 '<span class="music-icon">🎵</span>' +
                 '<div class="music-window">' +
                 '<span class="music-text">' +
-                title +
+                displayTitle +
                 '</span>' +
                 '</div>';
-            scheduleCoverUpdate();
+                checkMusicScroll();
+
+                scheduleCoverUpdate();
         }
 
     }catch(e){
@@ -437,7 +506,7 @@ async function updateCover(){
 }
 
 async function reconnectStream(){
-
+    console.log("[RECONNECT]", Date.now());
     if(!currentStream){
         return;
     }
@@ -445,6 +514,12 @@ async function reconnectStream(){
     if(document.hidden){
         return;
     }
+
+    if(reconnectInProgress){
+        return;
+    }
+
+    reconnectInProgress = true;
 
     reconnectAttempts++;
 
@@ -469,44 +544,112 @@ async function reconnectStream(){
         reconnectAttempts = 0;
 
     }catch(e){
+
+        // Mantém a tentativa silenciosa.
+        // Os eventos do player agendarão nova tentativa se necessário.
+
+    }finally{
+
+        reconnectInProgress = false;
+
     }
 }
 
-player.addEventListener("error", () => {
+
+function scheduleReconnect(reason){
+
+    if(manualStop){
+
+        console.log(
+            "[RECONNECT] ignorado - parada manual"
+        );
+
+        return;
+    }
+
+    if(!currentStream){
+        return;
+    }
+
+    if(player.readyState >= 2){
+        return;
+    }
 
     clearTimeout(reconnectTimer);
 
     reconnectTimer =
-        setTimeout(reconnectStream, 3000);
+        setTimeout(() => {
+
+            reconnectStream();
+
+        },5000);
+}
+
+
+
+player.addEventListener("error", () => {
+
+    scheduleReconnect("error");
+
 });
+
 
 player.addEventListener("stalled", () => {
 
-    clearTimeout(reconnectTimer);
+    scheduleReconnect("stalled");
 
-    reconnectTimer =
-        setTimeout(reconnectStream, 3000);
 });
+
 
 player.addEventListener("abort", () => {
 
-    clearTimeout(reconnectTimer);
+    scheduleReconnect("abort");
 
-    reconnectTimer =
-        setTimeout(reconnectStream, 3000);
 });
+
 
 player.addEventListener("ended", () => {
 
-    clearTimeout(reconnectTimer);
+    scheduleReconnect("ended");
 
-    reconnectTimer =
-        setTimeout(reconnectStream, 3000);
 });
 
+
 player.addEventListener("playing", () => {
+
+    streamPlaying = true;
 
     reconnectAttempts = 0;
 
     clearTimeout(reconnectTimer);
+});
+
+[
+    "loadstart",
+    "loadedmetadata",
+    "canplay",
+    "play",
+    "playing",
+    "pause",
+    "waiting",
+    "stalled",
+    "error",
+    "abort",
+    "ended"
+].forEach(eventName => {
+
+    player.addEventListener(eventName, () => {
+
+        console.log(
+            "[PLAYER]",
+            eventName,
+            {
+                networkState: player.networkState,
+                readyState: player.readyState,
+                currentSrc: player.currentSrc
+            }
+        );
+
+    });
+
 });

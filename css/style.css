@@ -524,34 +524,25 @@ td{
     }
 }
 
-@keyframes musicScroll {
+@keyframes musicScroll{
 
     0%{
         transform:translateX(0);
     }
 
-    10%{
-        transform:translateX(0);
-    }
-
-    90%{
-        transform:translateX(
-            calc(-100% + 100%)
-        );
-    }
-
     100%{
-        transform:translateX(
-            calc(-100% + 100%)
-        );
+        transform:
+            translateX(calc(var(--scroll-distance) * -1));
     }
+
 }
 
 .music-text.scrolling{
 
     animation:
         musicScroll
-        12s
-        linear
-        infinite;
+        10s
+        ease-in-out
+        infinite
+        alternate;
 }
