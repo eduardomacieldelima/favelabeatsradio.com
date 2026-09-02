@@ -134,20 +134,18 @@ h1{
 
     color:#ffd400;
 
-    white-space:nowrap;
+    white-space:pre;
 
-    overflow:hidden;
-
-    text-overflow:ellipsis;
-
-    flex:1;
-
-    min-width:0;
+    flex:none;
 
     font-size:21px;
 
     font-weight:700;
+
+    margin-right:20px;
+
 }
+
 
 .music-window{
 
@@ -526,23 +524,25 @@ td{
 
 @keyframes musicScroll{
 
-    0%{
+    from{
         transform:translateX(0);
     }
 
-    100%{
-        transform:
-            translateX(calc(var(--scroll-distance) * -1));
+    to{
+        transform:translateX(calc(var(--scroll-distance) * -1));
     }
 
 }
 
-.music-text.scrolling{
+.music-track.scrolling{
+
+    display:flex;
+
+    width:max-content;
 
     animation:
         musicScroll
-        10s
-        ease-in-out
-        infinite
-        alternate;
+        20s
+        linear
+        infinite;
 }

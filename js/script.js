@@ -36,8 +36,8 @@ volumeSlider.addEventListener("input", () => {
 const ENABLE_METADATA_PREFIX = true;
 const ENABLE_METADATA_SUFFIX = true;
 
-const METADATA_PREFIX = "🎵 Tocando agora >> ";
-const METADATA_SUFFIX = " >> Favela Beats Radio <<";
+const METADATA_PREFIX = "Tocando agora >>>   ";
+const METADATA_SUFFIX = "   >>>  RADIO FAVELA BEATS  |  A Rádio pra quem gosta de RAP  <<<   ";
 
 let currentStream = "";
 let pausedStream = "";
@@ -80,11 +80,19 @@ function waitForServiceWorkerController(){
 if("serviceWorker" in navigator){
 
     serviceWorkerReady = navigator.serviceWorker
-        .register("/sw.js?v=20260531-13", {
+        .register("/sw.js?v=20260727-01", {
             updateViaCache:"none"
         })
         .then(registration => {
+
             registration.update();
+
+            if(registration.waiting){
+                registration.waiting.postMessage({
+                    type:"SKIP_WAITING"
+                });
+            }
+
             return navigator.serviceWorker.ready;
         })
         .then(waitForServiceWorkerController)
@@ -227,7 +235,7 @@ async function shareRadio(){
 function checkMusicScroll(){
 
     const text =
-        document.querySelector(".music-text");
+        document.querySelector(".music-track");
 
     const windowBox =
         document.querySelector(".music-window");
@@ -239,8 +247,7 @@ function checkMusicScroll(){
     text.classList.remove("scrolling");
 
     const distance =
-        text.scrollWidth -
-        windowBox.clientWidth;
+        text.scrollWidth / 2;
 
     if(distance > 0){
 
@@ -337,15 +344,27 @@ async function updateMetadata(){
         }
 
 
-        const totalListeners =
-            currentStream
-                ? (
-                    sources.find(s =>
-                        s.listenurl &&
-                        s.listenurl.includes(currentStream)
-                    )?.listeners || 0
+        const PUBLIC_MOUNTS = [
+            "/radio.mp3",
+            "/radio64.aac",
+            "/radio128.aac",
+            "/radio192.aac"
+        ];
+
+        let totalListeners = 0;
+
+        sources.forEach(source => {
+
+            if(
+                source.listenurl &&
+                PUBLIC_MOUNTS.some(mount =>
+                    source.listenurl.includes(mount)
                 )
-                : 0;
+            ){
+                totalListeners += Number(source.listeners || 0);
+            }
+
+        });
 
         document.getElementById("listeners")
             .innerText =
@@ -362,9 +381,14 @@ async function updateMetadata(){
             document.getElementById("music").innerHTML =
                 '<span class="music-icon">🎵</span>' +
                 '<div class="music-window">' +
+                '<div class="music-track">' +
                 '<span class="music-text">' +
                 displayTitle +
                 '</span>' +
+                '<span class="music-text">' +
+                displayTitle +
+                '</span>' +
+                '</div>' +
                 '</div>';
                 checkMusicScroll();
 
