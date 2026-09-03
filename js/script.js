@@ -433,7 +433,30 @@ document.addEventListener(
 
 window.addEventListener("online", () => {
 
+    console.log("[NETWORK] internet voltou");
+
     updateMetadata();
+
+    if(manualStop){
+        console.log(
+            "[NETWORK] reconexão ignorada - parada manual"
+        );
+        return;
+    }
+
+    if(!currentStream){
+        return;
+    }
+
+    if(streamPlaying){
+        console.log(
+            "[NETWORK] player ainda está reproduzindo"
+        );
+        return;
+    }
+
+    scheduleReconnect("online");
+
 });
 
 updateMetadata();
@@ -530,32 +553,50 @@ async function updateCover(){
 }
 
 async function reconnectStream(){
+
     console.log("[RECONNECT]", Date.now());
+
+    if(manualStop){
+        console.log("[RECONNECT] ignorado - parada manual");
+        return;
+    }
+
     if(!currentStream){
         return;
     }
 
     if(document.hidden){
+        console.log("[RECONNECT] página oculta");
         return;
     }
 
     if(reconnectInProgress){
+        console.log("[RECONNECT] já existe uma reconexão em andamento");
         return;
     }
 
     reconnectInProgress = true;
-
+    streamPlaying = false;
     reconnectAttempts++;
+
+    console.log(
+        "[RECONNECT] tentativa #" +
+        reconnectAttempts
+    );
 
     try{
 
+        // Derruba completamente a conexão anterior
         player.pause();
-
+        player.removeAttribute("src");
         player.src = "";
         player.load();
 
-        await new Promise(r => setTimeout(r, 1000));
+        await new Promise(
+            resolve => setTimeout(resolve, 1000)
+        );
 
+        // Cria uma nova conexão
         player.src =
             currentStream +
             "?reconnect=" +
@@ -565,12 +606,15 @@ async function reconnectStream(){
 
         await player.play();
 
-        reconnectAttempts = 0;
+        console.log(
+            "[RECONNECT] nova conexão solicitada"
+        );
 
     }catch(e){
 
-        // Mantém a tentativa silenciosa.
-        // Os eventos do player agendarão nova tentativa se necessário.
+        console.log(
+            "[RECONNECT] falha na tentativa"
+        );
 
     }finally{
 
@@ -583,11 +627,9 @@ async function reconnectStream(){
 function scheduleReconnect(reason){
 
     if(manualStop){
-
         console.log(
             "[RECONNECT] ignorado - parada manual"
         );
-
         return;
     }
 
@@ -595,7 +637,11 @@ function scheduleReconnect(reason){
         return;
     }
 
-    if(player.readyState >= 2){
+    if(document.hidden){
+        return;
+    }
+
+    if(reconnectInProgress){
         return;
     }
 
@@ -606,12 +652,18 @@ function scheduleReconnect(reason){
 
             reconnectStream();
 
-        },5000);
+        }, 5000);
+
+    console.log(
+        "[RECONNECT] agendada:",
+        reason
+    );
 }
 
 
-
 player.addEventListener("error", () => {
+
+    streamPlaying = false;
 
     scheduleReconnect("error");
 
@@ -620,6 +672,8 @@ player.addEventListener("error", () => {
 
 player.addEventListener("stalled", () => {
 
+    streamPlaying = false;
+
     scheduleReconnect("stalled");
 
 });
@@ -627,12 +681,16 @@ player.addEventListener("stalled", () => {
 
 player.addEventListener("abort", () => {
 
+    streamPlaying = false;
+
     scheduleReconnect("abort");
 
 });
 
 
 player.addEventListener("ended", () => {
+
+    streamPlaying = false;
 
     scheduleReconnect("ended");
 
