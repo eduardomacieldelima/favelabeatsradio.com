@@ -297,6 +297,230 @@ function checkMusicScroll(){
     }
 }
 
+// =========================================================
+// CONTROLE MANUAL DA METADATA — R4
+// =========================================================
+
+let musicDragging = false;
+let musicDragStartX = 0;
+let musicStartPositionX = 0;
+
+
+function getMusicPositionX(track){
+
+    const transform =
+        getComputedStyle(track).transform;
+
+    if(!transform || transform === "none"){
+        return 0;
+    }
+
+    return new DOMMatrix(transform).m41;
+}
+
+
+function startMusicDrag(event){
+
+    const windowBox =
+        event.target.closest(".music-window");
+
+    if(!windowBox){
+        return;
+    }
+
+    const track =
+        windowBox.querySelector(".music-track");
+
+    if(!track){
+        return;
+    }
+
+    musicDragging = true;
+
+    musicDragStartX =
+        event.touches
+            ? event.touches[0].clientX
+            : event.clientX;
+
+    musicStartPositionX =
+        getMusicPositionX(track);
+
+    track.classList.remove("scrolling");
+
+    track.style.transform =
+        `translateX(${musicStartPositionX}px)`;
+
+    windowBox.classList.add(
+        "manual-dragging"
+    );
+
+    event.preventDefault();
+}
+
+function moveMusicDrag(event){
+
+    if(!musicDragging){
+        return;
+    }
+
+    const windowBox =
+        document.querySelector(".music-window");
+
+    if(!windowBox){
+        return;
+    }
+
+    const track =
+        windowBox.querySelector(".music-track");
+
+    if(!track){
+        return;
+    }
+
+    const deltaX =
+        event.clientX - musicDragStartX;
+
+    let newPosition =
+        musicStartPositionX + deltaX;
+
+    const minimumPosition =
+        -(track.scrollWidth -
+          windowBox.clientWidth);
+
+    if(newPosition > 0){
+        newPosition = 0;
+    }
+
+    if(newPosition < minimumPosition){
+        newPosition = minimumPosition;
+    }
+
+    track.style.transform =
+        `translateX(${newPosition}px)`;
+
+    event.preventDefault();
+}
+
+function endMusicDrag(){
+
+    if(!musicDragging){
+        return;
+    }
+
+    musicDragging = false;
+
+    const windowBox =
+        document.querySelector(".music-window");
+
+    if(windowBox){
+        windowBox.classList.remove(
+            "manual-dragging"
+        );
+    }
+
+    setTimeout(() => {
+
+        const track =
+            document.querySelector(".music-track");
+
+        if(!track){
+            return;
+        }
+
+        track.style.removeProperty(
+            "transform"
+        );
+
+        checkMusicScroll();
+
+    }, 800);
+}
+
+document.addEventListener(
+    "mousedown",
+    event => {
+
+        if(
+            event.target.closest(
+                ".music-window"
+            )
+        ){
+
+            startMusicDrag(event);
+
+        }
+
+    }
+);
+
+
+document.addEventListener(
+    "mousemove",
+    event => {
+
+        if(musicDragging){
+
+            moveMusicDrag(event);
+
+        }
+
+    }
+);
+
+
+document.addEventListener(
+    "mouseup",
+    () => {
+
+        endMusicDrag();
+
+    }
+);
+
+
+document.addEventListener(
+    "touchstart",
+    event => {
+
+        if(
+            event.target.closest(
+                ".music-window"
+            )
+        ){
+
+            startMusicDrag(event);
+
+        }
+
+    },
+    {passive:false}
+);
+
+
+document.addEventListener(
+    "touchmove",
+    event => {
+
+        if(musicDragging){
+
+            moveMusicDrag(event);
+
+        }
+
+    },
+    {passive:false}
+);
+
+
+document.addEventListener(
+    "touchend",
+    () => {
+
+        endMusicDrag();
+
+    }
+);
+
 async function updateMetadata(){
 
     if(metadataBusy){
