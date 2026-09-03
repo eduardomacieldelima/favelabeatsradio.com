@@ -37,7 +37,7 @@ const ENABLE_METADATA_PREFIX = true;
 const ENABLE_METADATA_SUFFIX = true;
 
 const METADATA_PREFIX = "Tocando agora >>>   ";
-const METADATA_SUFFIX = "   >>>  RADIO FAVELA BEATS  |  A Rádio pra quem gosta de RAP  <<<   ";
+const METADATA_SUFFIX = "   ***  RADIO FAVELA BEATS  |  A Rádio pra quem gosta de RAP  ***   ";
 
 let currentStream = "";
 let pausedStream = "";
