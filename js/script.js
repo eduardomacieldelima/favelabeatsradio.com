@@ -377,8 +377,13 @@ function moveMusicDrag(event){
         return;
     }
 
+    const currentX =
+        event.touches
+            ? event.touches[0].clientX
+            : event.clientX;
+
     const deltaX =
-        event.clientX - musicDragStartX;
+        currentX - musicDragStartX;
 
     let newPosition =
         musicStartPositionX + deltaX;
