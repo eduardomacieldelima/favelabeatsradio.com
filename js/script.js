@@ -53,6 +53,35 @@ let serviceWorkerReady = Promise.resolve(false);
 
 let reconnectInProgress = false;
 
+// =========================================================
+// MEDIA SESSION — CONTROLES DE MÍDIA DO ANDROID / CHROME
+// =========================================================
+
+function updateMediaSession(){
+
+    if(!("mediaSession" in navigator)){
+        console.log(
+            "[MEDIA SESSION] API não disponível"
+        );
+        return;
+    }
+
+    navigator.mediaSession.metadata =
+        new MediaMetadata({
+
+            title: "Favela Beats Radio",
+
+            artist: "Rádio Favela Beats",
+
+            album: "A Rádio pra quem gosta de RAP"
+
+        });
+
+    console.log(
+        "[MEDIA SESSION] metadata registrada"
+    );
+}
+
 function waitForServiceWorkerController(){
 
     if(navigator.serviceWorker.controller){
@@ -138,6 +167,7 @@ async function setStream(button, url){
 
     currentStream = url;
     pausedStream = "";
+    updateMediaSession();
 
     try {
         player.pause();
