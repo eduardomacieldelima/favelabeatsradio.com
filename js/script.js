@@ -274,7 +274,17 @@ function checkMusicScroll(){
         return;
     }
 
+    const currentPosition =
+        getMusicPositionX(text);
+
     text.classList.remove("scrolling");
+
+    text.style.setProperty(
+        "--scroll-start",
+        currentPosition + "px"
+    );
+
+    text.style.removeProperty("transform");
 
     const distance =
         text.scrollWidth / 2;
@@ -294,6 +304,10 @@ function checkMusicScroll(){
             "--scroll-distance"
         );
 
+        text.style.removeProperty(
+            "--scroll-start"
+        );
+
     }
 }
 
@@ -304,6 +318,12 @@ function checkMusicScroll(){
 let musicDragging = false;
 let musicDragStartX = 0;
 let musicStartPositionX = 0;
+
+let musicDragSamples = [];
+let musicDragVelocity = 0;
+
+let musicInertiaFrame = null;
+let musicDragEndTimeout = null;
 
 
 function getMusicPositionX(track){
@@ -335,6 +355,21 @@ function startMusicDrag(event){
         return;
     }
 
+    if(musicInertiaFrame !== null){
+
+        cancelAnimationFrame(musicInertiaFrame);
+
+        musicInertiaFrame = null;
+
+    }
+
+    if(musicDragEndTimeout !== null){
+
+        clearTimeout(musicDragEndTimeout);
+
+        musicDragEndTimeout = null;
+
+    }
     musicDragging = true;
 
     musicDragStartX =
@@ -342,6 +377,12 @@ function startMusicDrag(event){
             ? event.touches[0].clientX
             : event.clientX;
 
+    musicDragSamples = [{
+        x: musicDragStartX,
+        time: performance.now()
+    }];
+
+    musicDragVelocity = 0;
     musicStartPositionX =
         getMusicPositionX(track);
 
@@ -385,6 +426,45 @@ function moveMusicDrag(event){
     const deltaX =
         currentX - musicDragStartX;
 
+    const currentTime = performance.now();
+
+    musicDragSamples.push({
+        x: currentX,
+        time: currentTime
+    });
+
+    musicDragSamples =
+        musicDragSamples.filter(sample =>
+            currentTime - sample.time <= 100
+        );
+
+    if(musicDragSamples.length >= 2){
+
+        const firstSample =
+            musicDragSamples[0];
+
+        const lastSample =
+            musicDragSamples[
+                musicDragSamples.length - 1
+            ];
+
+        const deltaTime =
+            lastSample.time - firstSample.time;
+
+        if(deltaTime > 0){
+
+            musicDragVelocity =
+                (lastSample.x - firstSample.x) /
+                deltaTime;
+
+        }
+
+    }else{
+
+        musicDragVelocity = 0;
+
+    }
+
     let newPosition =
         musicStartPositionX + deltaX;
 
@@ -406,6 +486,100 @@ function moveMusicDrag(event){
     event.preventDefault();
 }
 
+
+function startMusicInertia(){
+
+    if(musicInertiaFrame !== null){
+
+        cancelAnimationFrame(musicInertiaFrame);
+
+        musicInertiaFrame = null;
+
+    }
+
+    let velocity = Math.max(
+        -2.5,
+        Math.min(2.5, musicDragVelocity)
+    );
+
+    const friction = 0.95;
+    const minimumVelocity = 0.02;
+
+    let lastFrameTime = performance.now();
+
+    function animateInertia(){
+
+        const currentTime = performance.now();
+
+        const deltaTime = currentTime - lastFrameTime;
+
+        lastFrameTime = currentTime;
+
+        const windowBox =
+            document.querySelector(".music-window");
+
+        const track =
+            windowBox?.querySelector(".music-track");
+
+        if(!windowBox || !track){
+            musicInertiaFrame = null;
+            return;
+        }
+
+        let currentPosition =
+            getMusicPositionX(track);
+
+        let newPosition =
+            currentPosition + velocity * deltaTime;
+
+        const minimumPosition =
+            Math.min(
+                0,
+                -(track.scrollWidth - windowBox.clientWidth)
+            );
+
+        if(newPosition > 0){
+
+            newPosition = 0;
+            velocity = 0;
+
+        }
+
+        if(newPosition < minimumPosition){
+
+            newPosition = minimumPosition;
+            velocity = 0;
+
+        }
+
+        track.style.transform =
+            `translateX(${newPosition}px)`;
+
+        const frictionFactor =
+            Math.pow(friction, deltaTime / 16.67);
+
+        velocity *= frictionFactor;
+
+        if(Math.abs(velocity) < minimumVelocity){
+
+            musicInertiaFrame = null;
+
+            checkMusicScroll();
+
+            return;
+        }
+
+        musicInertiaFrame =
+            requestAnimationFrame(animateInertia);
+
+    }
+
+    musicInertiaFrame =
+        requestAnimationFrame(animateInertia);
+
+}
+
+
 function endMusicDrag(){
 
     if(!musicDragging){
@@ -423,23 +597,42 @@ function endMusicDrag(){
         );
     }
 
-    setTimeout(() => {
+    const lastSample =
+        musicDragSamples[
+            musicDragSamples.length - 1
+        ];
 
-        const track =
-            document.querySelector(".music-track");
+    if(
+        !lastSample ||
+        performance.now() - lastSample.time > 100
+    ){
+        musicDragVelocity = 0;
+    }
 
-        if(!track){
-            return;
-        }
+    if(Math.abs(musicDragVelocity) > 0.02){
 
-        track.style.removeProperty(
-            "transform"
-        );
+        startMusicInertia();
 
-        checkMusicScroll();
+    }else{
 
-    }, 800);
+        musicDragEndTimeout = setTimeout(() => {
+
+            const track =
+                document.querySelector(".music-track");
+
+            musicDragEndTimeout = null;
+
+            if(!track){
+                return;
+            }
+
+            checkMusicScroll();
+
+        }, 800);
+
+    }
 }
+
 
 document.addEventListener(
     "mousedown",
