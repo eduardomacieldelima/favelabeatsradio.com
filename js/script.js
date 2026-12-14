@@ -2,6 +2,9 @@ console.log("SCRIPT INICIADO", Date.now());
 console.log("SCRIPT CARREGADO");                                                                           
 const player = document.getElementById("player");                                                          
                                                                                                            
+const IS_LOCAL_TEST =
+    location.hostname === "localhost" ||
+    location.hostname === "127.0.0.1";
 
 const volumeSlider =
     document.getElementById("volumeSlider");
@@ -338,6 +341,25 @@ function getMusicPositionX(track){
     return new DOMMatrix(transform).m41;
 }
 
+function normalizeMusicPosition(position, track){
+
+    const loopDistance =
+        track.scrollWidth / 2;
+
+    if(loopDistance <= 0){
+        return 0;
+    }
+
+    while(position > 0){
+        position -= loopDistance;
+    }
+
+    while(position < -loopDistance){
+        position += loopDistance;
+    }
+
+    return position;
+}
 
 function startMusicDrag(event){
 
@@ -468,17 +490,11 @@ function moveMusicDrag(event){
     let newPosition =
         musicStartPositionX + deltaX;
 
-    const minimumPosition =
-        -(track.scrollWidth -
-          windowBox.clientWidth);
-
-    if(newPosition > 0){
-        newPosition = 0;
-    }
-
-    if(newPosition < minimumPosition){
-        newPosition = minimumPosition;
-    }
+    newPosition =
+        normalizeMusicPosition(
+            newPosition,
+            track
+        );
 
     track.style.transform =
         `translateX(${newPosition}px)`;
@@ -532,25 +548,11 @@ function startMusicInertia(){
         let newPosition =
             currentPosition + velocity * deltaTime;
 
-        const minimumPosition =
-            Math.min(
-                0,
-                -(track.scrollWidth - windowBox.clientWidth)
+        newPosition =
+            normalizeMusicPosition(
+                newPosition,
+                track
             );
-
-        if(newPosition > 0){
-
-            newPosition = 0;
-            velocity = 0;
-
-        }
-
-        if(newPosition < minimumPosition){
-
-            newPosition = minimumPosition;
-            velocity = 0;
-
-        }
 
         track.style.transform =
             `translateX(${newPosition}px)`;
@@ -737,9 +739,13 @@ async function updateMetadata(){
 
     try{
 
+        const metadataUrl = IS_LOCAL_TEST
+            ? "/test-data/metadata.json"
+            : "/hls/metadata/current.json";
+
         const response = await fetch(
 
-            "/hls/metadata/current.json?t=" + Date.now(),
+            metadataUrl + "?t=" + Date.now(),
 
             {
                 cache:"no-store",
@@ -774,20 +780,24 @@ async function updateMetadata(){
         }
 
 
-        const statusResponse = await fetch(
+        let totalListeners = 12;
 
-            "/status-json.xsl?t=" + Date.now(),
+        if(!IS_LOCAL_TEST){
 
-            {
-                cache:"no-store",
+            const statusResponse = await fetch(
 
-                headers:{
-                    "Cache-Control":"no-cache"
+                "/status-json.xsl?t=" + Date.now(),
+
+                {
+                    cache:"no-store",
+
+                    headers:{
+                        "Cache-Control":"no-cache"
+                    }
                 }
-            }
-        );
+           );
 
-        const statusData = await statusResponse.json();
+            const statusData = await statusResponse.json();
 
         let sources = statusData.icestats.source;
 
@@ -803,7 +813,7 @@ async function updateMetadata(){
             "/radio192.aac"
         ];
 
-        let totalListeners = 0;
+        totalListeners = 0;
 
         sources.forEach(source => {
 
@@ -817,6 +827,8 @@ async function updateMetadata(){
             }
 
         });
+
+        }
 
         document.getElementById("listeners")
             .innerText =
@@ -980,8 +992,9 @@ async function updateCover(){
 
     const testImage = new Image();
 
-    const newSrc =
-        "/cover.jpg?t=" + Date.now();
+    const newSrc = IS_LOCAL_TEST
+        ? "/test-data/cover.jpg?t=" + Date.now()
+        : "/cover.jpg?t=" + Date.now();
 
     testImage.onload = function(){
 
