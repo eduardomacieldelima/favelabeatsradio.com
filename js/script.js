@@ -36,12 +36,6 @@ volumeSlider.addEventListener("input", () => {
 // CONFIGURAÇÃO DA METADATA
 // =========================================================
 
-const ENABLE_METADATA_PREFIX = true;
-const ENABLE_METADATA_SUFFIX = true;
-
-const METADATA_PREFIX = "Tocando agora >>>   ";
-const METADATA_SUFFIX = "   ***  RADIO FAVELA BEATS  |  A Rádio pra quem gosta de RAP  ***   ";
-
 let currentStream = "";
 let pausedStream = "";
 let manualStop = false;
@@ -769,15 +763,29 @@ async function updateMetadata(){
             current.stream_title?.trim() ||
             "Dj. Duguetto no BITs";
 
-        let displayTitle = title;
+        const displayTitle =
+            '<span class="music-prefix">Tocando agora</span>' +
 
-        if (ENABLE_METADATA_PREFIX) {
-            displayTitle = METADATA_PREFIX + displayTitle;
-        }
+            '<span class="music-separator"> &gt;&gt;&gt; </span>' +
 
-        if (ENABLE_METADATA_SUFFIX) {
-            displayTitle += METADATA_SUFFIX;
-        }
+            '<span class="music-song">' +
+            title +
+            '</span>' +
+
+            '<span class="music-separator"> *** </span>' +
+
+            '<span class="music-brand">' +
+            '<span class="music-brand-radio">RADIO</span> ' +
+            '<span class="music-brand-name">FAVELA BEATS</span>' +
+            '</span>' +
+
+            '<span class="music-separator"> | </span>' +
+
+            '<span class="music-slogan">' +
+            'A Rádio pra quem gosta de RAP' +
+            '</span>' +
+
+            '<span class="music-separator"> *** </span>';
 
 
         let totalListeners = 12;

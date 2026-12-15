@@ -128,24 +128,77 @@ h1{
     overflow-wrap:anywhere;
 } */
 
-.music-text{
 
-    display:inline-block;
+/* Identificação da faixa */
 
+.music-prefix{
     color:#ffd400;
-
-    white-space:pre;
-
-    flex:none;
-
-    font-size:21px;
-
     font-weight:700;
-
-    margin-right:20px;
-
+    font-style:italic;
+    font-size:19px;
+    margin-right:8px;
+    white-space:pre;
+    display:inline-block;
+    flex:none;
 }
 
+.music-separator{
+    color:#ffffff;
+    font-weight:400;
+    font-style:normal;
+    font-size:19px;
+    margin-right:8px;
+    white-space:pre;
+    display:inline-block;
+    flex:none;
+}
+
+.music-song{
+    color:#bf00ffef;
+    font-weight:700;
+    font-style:italic;
+    font-size:21px;
+    margin-right:8px;
+    white-space:pre;
+    display:inline-block;
+    flex:none;
+}
+
+.music-brand{
+    white-space:pre;
+    margin-right:8px;
+    display:inline-block;
+    flex:none;
+}
+
+.music-brand-radio{
+    color:#8bff00;
+    font-weight:700;
+    font-style:italic;
+    font-size:21px;
+    display:inline-block;
+    flex:none;
+}
+
+.music-brand-name{
+    color:#8bff00;
+    font-weight:700;
+    font-style:normal;
+    font-size:21px;
+    display:inline-block;
+    flex:none;
+}
+
+.music-slogan{
+    color:hsl(180, 100%, 50%);
+    font-weight:400;
+    font-style:italic;
+    font-size:18px;
+    margin-right:8px;
+    white-space:pre;
+    display:inline-block;
+    flex:none;
+}
 
 .music-window{
 
