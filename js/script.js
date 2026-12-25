@@ -78,16 +78,17 @@ const sloganSchedule = {
         { time: "06:00", text: "A Rádio pra quem gosta de RAP" },
         { time: "12:00", text: "O melhor do Rap 24 horas" },
         { time: "18:00", text: "Rap de verdade, sem parar" },
-        { time: "13:00", text: "A MELHOR DO BRASIL favelabeatsradio.com" },
-        { time: "17:00", text: "A RADIO PRA QUEM GOSTA DE RAP favelabeatsradio.com" },
-        { time: "20:00", text: "ACHOU É ESSA! A RADIO! favelabeatsradio.com" },
-        { time: "21:00", text: "A MAIOR PLAYLIST DE RAP NACIONAL DO BRASIL" }
+        { time: "13:00", text: "A MELHOR DO BRASIL  favelabeatsradio.com" },
+        { time: "17:00", text: "A RADIO PRA QUEM GOSTA DE RAP  favelabeatsradio.com" },
+        { time: "20:00", text: "ACHOU É ESSA! A RADIO!  favelabeatsradio.com" },
+        { time: "21:00", text: "A MAIOR PLAYLIST DE RAP NACIONAL DO BRASIL" },
+        { time: "19:00", text: "A RADIO QUE NÃO PAGA COMÉDIA  favelabeatsradio.com" }
     ],
 
     weekends: [
-        { time: "08:00", text: "Sua quebrada, sua música" },
-        { time: "14:00", text: "O som que representa" },
-        { time: "20:00", text: "Seu fim de semana tem trilha sonora" }
+        { time: "08:00", text: "O SOM DA QUEBRADA" },
+        { time: "14:00", text: "A RÁDIO QUE REPRESENTA" },
+        { time: "20:00", text: "A Trilha Sonora da Quebrada" }
     ],
 
     default: "A Rádio pra quem gosta de RAP"
