@@ -44,6 +44,191 @@ let lastTitle = "";
 let metadataBusy = false;
 let metadataFails = 0;
 
+// =========================================================
+// PROGRAMAÇÃO DE PREFIXOS
+// =========================================================
+
+const prefixSchedule = {
+
+    weekdays: [
+        { time: "06:00", text: "TOCANDO AGORA" },
+        { time: "09:00", text: "NA PROGRAMAÇÃO" },
+        { time: "12:00", text: "VOCÊ ESTÁ OUVINDO" },
+        { time: "18:00", text: "NO AR" }
+    ],
+
+    weekends: [
+        { time: "08:00", text: "TOCANDO AGORA" },
+        { time: "12:00", text: "NA SUA RÁDIO" },
+        { time: "20:00", text: "A NOITE É NOSSA" }
+    ],
+
+    default: "TOCANDO AGORA"
+
+};
+
+
+// =========================================================
+// PROGRAMAÇÃO DE SLOGANS
+// =========================================================
+
+const sloganSchedule = {
+
+    weekdays: [
+        { time: "06:00", text: "A Rádio pra quem gosta de RAP" },
+        { time: "12:00", text: "O melhor do Rap 24 horas" },
+        { time: "18:00", text: "Rap de verdade, sem parar" }
+    ],
+
+    weekends: [
+        { time: "08:00", text: "Sua quebrada, sua música" },
+        { time: "14:00", text: "O som que representa" },
+        { time: "20:00", text: "Seu fim de semana tem trilha sonora" }
+    ],
+
+    default: "A Rádio pra quem gosta de RAP"
+
+};
+
+// =========================================================
+// SELEÇÃO DE MENSAGENS POR DIA E HORÁRIO
+// =========================================================
+
+function getScheduledMessage(
+    schedule,
+    referenceDate = new Date()
+){
+
+    const parts = new Intl.DateTimeFormat(
+        "en-US",
+        {
+            timeZone: "America/Sao_Paulo",
+            weekday: "short",
+            hour: "2-digit",
+            minute: "2-digit",
+            hourCycle: "h23"
+        }
+    ).formatToParts(referenceDate);
+
+    const values = {};
+
+    parts.forEach(part => {
+        values[part.type] = part.value;
+    });
+
+    const days = {
+        Sun: 0,
+        Mon: 1,
+        Tue: 2,
+        Wed: 3,
+        Thu: 4,
+        Fri: 5,
+        Sat: 6
+    };
+
+    const day = days[values.weekday];
+
+    const currentMinutes =
+        Number(values.hour) * 60 +
+        Number(values.minute);
+
+    const daySchedule =
+        day >= 1 && day <= 5
+            ? schedule.weekdays
+            : schedule.weekends;
+
+    const validMessages = daySchedule
+        .filter(message => {
+
+            const [hours, minutes] =
+                message.time.split(":").map(Number);
+
+            return (
+                hours * 60 + minutes <= currentMinutes
+            );
+
+        })
+        .sort((a, b) => {
+
+            const [hoursA, minutesA] =
+                a.time.split(":").map(Number);
+
+            const [hoursB, minutesB] =
+                b.time.split(":").map(Number);
+
+            return (
+                (hoursB * 60 + minutesB) -
+                (hoursA * 60 + minutesA)
+            );
+
+        });
+
+    return validMessages.length > 0
+        ? validMessages[0].text
+        : schedule.default;
+
+}
+
+// =========================================================
+// ATUALIZAÇÃO PROGRAMADA DA METADATA
+// =========================================================
+
+function updateScheduledMessages(){
+
+    if(musicDragging || musicInertiaFrame !== null){
+        return;
+    }
+
+    const prefixElements =
+        document.querySelectorAll(".music-prefix");
+
+    const sloganElements =
+        document.querySelectorAll(".music-slogan");
+
+    if(
+        prefixElements.length === 0 ||
+        sloganElements.length === 0
+    ){
+        return;
+    }
+
+    const currentPrefix =
+        " " + getScheduledMessage(prefixSchedule);
+
+    const currentSlogan =
+        getScheduledMessage(sloganSchedule) + "   ";
+
+    let changed = false;
+
+    prefixElements.forEach(element => {
+
+        if(element.textContent !== currentPrefix){
+
+            element.textContent = currentPrefix;
+
+            changed = true;
+        }
+
+    });
+
+    sloganElements.forEach(element => {
+
+        if(element.textContent !== currentSlogan){
+
+            element.textContent = currentSlogan;
+
+            changed = true;
+        }
+
+    });
+
+    if(changed){
+
+        checkMusicScroll();
+    }
+
+}
+
 let reconnectTimer = null;
 let reconnectAttempts = 0;
 let serviceWorkerReady = Promise.resolve(false);
@@ -807,7 +992,9 @@ async function updateMetadata(){
             "Dj. Duguetto no BITs";
 
         const displayTitle =
-            '<span class="music-prefix"> TOCANDO AGORA</span>' +
+            '<span class="music-prefix"> ' +
+            getScheduledMessage(prefixSchedule) +
+            '</span>' +
 
             '<span class="music-separator">...  </span>' +
 
@@ -825,8 +1012,8 @@ async function updateMetadata(){
             '<span class="music-separator"> &gt;&gt;&gt;  </span>' +
 
             '<span class="music-slogan">' +
-            'A Rádio pra quem gosta de RAP   ' +
-            '</span>' +
+            getScheduledMessage(sloganSchedule) +
+            '   </span>' +
 
             '<span class="music-separator">  </span>';
 
@@ -986,6 +1173,15 @@ setInterval(() => {
     }
 
 }, 5000);
+
+setInterval(() => {
+
+    if(!document.hidden){
+
+        updateScheduledMessages();
+    }
+
+}, 1000);
 
 setInterval(() => {
 
