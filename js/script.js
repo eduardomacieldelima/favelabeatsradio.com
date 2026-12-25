@@ -766,13 +766,13 @@ async function updateMetadata(){
         const displayTitle =
             '<span class="music-prefix">Tocando agora</span>' +
 
-            '<span class="music-separator"> &gt;&gt;&gt; </span>' +
+            '<span class="music-separator"> &gt;&gt;&gt;&gt; </span>' +
 
             '<span class="music-song">' +
             title +
             '</span>' +
 
-            '<span class="music-separator"> *** </span>' +
+            '<span class="music-separator">  ***  </span>' +
 
             '<span class="music-brand">' +
             '<span class="music-brand-radio">RADIO</span> ' +
