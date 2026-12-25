@@ -293,6 +293,15 @@ function checkMusicScroll(){
             distance + "px"
         );
 
+        const endPosition =
+            currentPosition +
+            (distance * musicScrollDirection);
+
+        text.style.setProperty(
+            "--scroll-end",
+            endPosition + "px"
+        );
+
         text.classList.add("scrolling");
 
     }else{
@@ -305,6 +314,10 @@ function checkMusicScroll(){
             "--scroll-start"
         );
 
+        text.style.removeProperty(
+            "--scroll-end"
+);
+
     }
 }
 
@@ -315,6 +328,9 @@ function checkMusicScroll(){
 let musicDragging = false;
 let musicDragStartX = 0;
 let musicStartPositionX = 0;
+
+let musicLastPointerX = 0;
+let musicScrollDirection = -1;
 
 let musicDragSamples = [];
 let musicDragVelocity = 0;
@@ -393,6 +409,8 @@ function startMusicDrag(event){
             ? event.touches[0].clientX
             : event.clientX;
 
+    musicLastPointerX = musicDragStartX;
+
     musicDragSamples = [{
         x: musicDragStartX,
         time: performance.now()
@@ -438,6 +456,18 @@ function moveMusicDrag(event){
         event.touches
             ? event.touches[0].clientX
             : event.clientX;
+
+    const pointerDeltaX =
+        currentX - musicLastPointerX;
+
+    if(pointerDeltaX !== 0){
+
+        musicScrollDirection =
+            pointerDeltaX > 0 ? 1 : -1;
+
+        musicLastPointerX = currentX;
+
+    }
 
     const deltaX =
         currentX - musicDragStartX;

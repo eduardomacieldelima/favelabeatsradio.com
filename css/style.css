@@ -587,12 +587,7 @@ td{
     }
 
     to{
-        transform:translateX(
-            calc(
-                var(--scroll-start, 0px) -
-                var(--scroll-distance)
-            )
-        );
+        transform:translateX(var(--scroll-end));
     }
 
 }
