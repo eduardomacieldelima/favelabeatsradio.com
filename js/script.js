@@ -259,6 +259,7 @@ async function shareRadio(){
     );
 }
 
+
 function checkMusicScroll(){
 
     const text =
@@ -276,11 +277,6 @@ function checkMusicScroll(){
 
     text.classList.remove("scrolling");
 
-    text.style.setProperty(
-        "--scroll-start",
-        currentPosition + "px"
-    );
-
     text.style.removeProperty("transform");
 
     const distance =
@@ -288,14 +284,31 @@ function checkMusicScroll(){
 
     if(distance > 0){
 
+        const normalizedPosition =
+            normalizeMusicPosition(
+                currentPosition,
+                text
+            );
+
+        const startPosition =
+            musicScrollDirection > 0
+                ? normalizedPosition - distance
+                : normalizedPosition;
+
+        const endPosition =
+            musicScrollDirection > 0
+                ? normalizedPosition
+                : normalizedPosition - distance;
+
         text.style.setProperty(
             "--scroll-distance",
             distance + "px"
         );
 
-        const endPosition =
-            currentPosition +
-            (distance * musicScrollDirection);
+        text.style.setProperty(
+            "--scroll-start",
+            startPosition + "px"
+        );
 
         text.style.setProperty(
             "--scroll-end",
@@ -316,7 +329,7 @@ function checkMusicScroll(){
 
         text.style.removeProperty(
             "--scroll-end"
-);
+        );
 
     }
 }
