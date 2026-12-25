@@ -772,20 +772,20 @@ async function updateMetadata(){
             title +
             '</span>' +
 
-            '<span class="music-separator">  |  </span>' +
+            '<span class="music-separator"> &lt;&lt;&lt;  </span>' +
 
             '<span class="music-brand">' +
             '<span class="music-brand-radio">RADIO</span> ' +
             '<span class="music-brand-name">FAVELA BEATS</span>' +
             '</span>' +
 
-            '<span class="music-separator"> | </span>' +
+            '<span class="music-separator"> &gt;&gt;&gt;  </span>' +
 
             '<span class="music-slogan">' +
-            'A Rádio pra quem gosta de RAP' +
+            'A Rádio pra quem gosta de RAP   ' +
             '</span>' +
 
-            '<span class="music-separator"> &gt;&gt;&gt; </span>';
+            '<span class="music-separator">  </span>';
 
 
         let totalListeners = 12;

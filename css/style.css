@@ -157,7 +157,7 @@ h1{
     color:#c8ff00;
     font-weight:700;
     font-style:italic;
-    font-size:28px;
+    font-size:26px;
     margin-right:8px;
     white-space:pre;
     display:inline-block;
@@ -440,7 +440,7 @@ audio{
 
 .listeners{
     margin-top:10px;
-    color:#00ff99;
+    color:#c8ff00;
     font-size:14px;
     font-weight:bold;
 }
