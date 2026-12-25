@@ -551,11 +551,11 @@ function startMusicInertia(){
     }
 
     let velocity = Math.max(
-        -2.5,
-        Math.min(2.5, musicDragVelocity)
+        -3.5,
+        Math.min(3.5, musicDragVelocity)
     );
 
-    const friction = 0.95;
+    const friction = 0.965;
     const minimumVelocity = 0.02;
 
     let lastFrameTime = performance.now();
