@@ -154,10 +154,10 @@ h1{
 }
 
 .music-song{
-    color:hsl(180, 100%, 50%);
+    color:#8bff00;
     font-weight:700;
     font-style:italic;
-    font-size:21px;
+    font-size:28px;
     margin-right:8px;
     white-space:pre;
     display:inline-block;
@@ -190,7 +190,7 @@ h1{
 }
 
 .music-slogan{
-    color:hsl(180, 100%, 50%);
+    color:#8bff00;
     font-weight:400;
     font-style:italic;
     font-size:19px;

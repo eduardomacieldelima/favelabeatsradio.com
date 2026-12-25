@@ -782,7 +782,7 @@ async function updateMetadata(){
             '<span class="music-separator"> | </span>' +
 
             '<span class="music-slogan">' +
-            'A Rádio de quem gosta de RAP' +
+            'A Rádio pra quem gosta de RAP' +
             '</span>' +
 
             '<span class="music-separator"> *** </span>';
