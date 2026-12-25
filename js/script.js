@@ -234,6 +234,10 @@ let reconnectAttempts = 0;
 let serviceWorkerReady = Promise.resolve(false);
 
 let reconnectInProgress = false;
+let reconnectPending = false;
+
+let streamRetryTimer = null;
+let streamOperationId = 0;
 
 // =========================================================
 // MEDIA SESSION — CONTROLES DE MÍDIA DO ANDROID / CHROME
@@ -316,7 +320,14 @@ function stopStream(){
 
     manualStop = true;
 
+    streamOperationId++;
+
     clearTimeout(reconnectTimer);
+    clearTimeout(streamRetryTimer);
+    reconnectPending = false;
+
+    reconnectTimer = null;
+    streamRetryTimer = null;
 
     player.pause();
 
@@ -334,13 +345,25 @@ function stopStream(){
 
 
 async function setStream(button, url){
+
     console.log("[SETSTREAM]", url);
+
     manualStop = false;
-    // se clicou no mesmo → stop
+
     if(currentStream === url){
         stopStream();
         return;
     }
+
+    streamOperationId++;
+
+    const operationId = streamOperationId;
+
+    clearTimeout(reconnectTimer);
+    clearTimeout(streamRetryTimer);
+
+    reconnectTimer = null;
+    streamRetryTimer = null;
 
     document.querySelectorAll(".stream-btn")
         .forEach(btn => btn.classList.remove("active"));
@@ -349,17 +372,24 @@ async function setStream(button, url){
 
     currentStream = url;
     pausedStream = "";
+
     updateMediaSession();
 
     try {
+
         player.pause();
         player.src = "";
         player.load();
 
-        await new Promise(r => setTimeout(r, 100));
+        await new Promise(resolve => setTimeout(resolve, 100));
+
+        if(operationId !== streamOperationId || manualStop){
+            return;
+        }
 
         player.src =
             url + "?t=" + Date.now();
+
         player.load();
 
         const playPromise = player.play();
@@ -370,11 +400,25 @@ async function setStream(button, url){
 
     } catch(err) {
 
-        setTimeout(() => {
+        if(operationId !== streamOperationId || manualStop){
+            return;
+        }
+
+        streamRetryTimer = setTimeout(() => {
+
+            streamRetryTimer = null;
+
+            if(operationId !== streamOperationId || manualStop){
+                return;
+            }
+
             player.src =
                 url + "?t=" + Date.now();
+
             player.load();
-            player.play().catch(()=>{});
+
+            player.play().catch(() => {});
+
         }, 300);
     }
 }
@@ -383,6 +427,10 @@ async function setStream(button, url){
 player.addEventListener("pause", () => {
 
     if(player.ended){
+        return;
+    }
+
+    if(reconnectInProgress){
         return;
     }
 
@@ -1130,7 +1178,38 @@ document.addEventListener(
     if(!document.hidden){
 
         updateMetadata();
+
+        if(
+            reconnectPending &&
+            !manualStop &&
+            currentStream
+        ){
+
+            console.log(
+                "[RECONNECT] retomando tentativa pendente"
+            );
+
+            scheduleReconnect("foreground");
+        }
     }
+});
+
+window.addEventListener("offline", () => {
+
+    console.log("[NETWORK] conexão perdida");
+
+    if(
+        manualStop ||
+        !currentStream
+    ){
+        return;
+    }
+
+    reconnectPending = true;
+
+    clearTimeout(reconnectTimer);
+    reconnectTimer = null;
+
 });
 
 window.addEventListener("online", () => {
@@ -1150,7 +1229,7 @@ window.addEventListener("online", () => {
         return;
     }
 
-    if(streamPlaying){
+    if(streamPlaying && !reconnectPending){
         console.log(
             "[NETWORK] player ainda está reproduzindo"
         );
@@ -1278,7 +1357,13 @@ async function reconnectStream(){
     }
 
     if(document.hidden){
-        console.log("[RECONNECT] página oculta");
+
+        reconnectPending = true;
+
+        console.log(
+            "[RECONNECT] pendente - página oculta"
+        );
+
         return;
     }
 
@@ -1287,9 +1372,13 @@ async function reconnectStream(){
         return;
     }
 
+    const operationId = streamOperationId;
+    const streamUrl = currentStream;
+
     reconnectInProgress = true;
     streamPlaying = false;
     reconnectAttempts++;
+    let retryNeeded = false;
 
     console.log(
         "[RECONNECT] tentativa #" +
@@ -1308,9 +1397,31 @@ async function reconnectStream(){
             resolve => setTimeout(resolve, 1000)
         );
 
+        if(document.hidden){
+
+            reconnectPending = true;
+
+            console.log(
+                "[RECONNECT] pendente - tela apagada durante a tentativa"
+            );
+
+            return;
+        }
+
+        if(
+            operationId !== streamOperationId ||
+            manualStop ||
+            currentStream !== streamUrl
+        ){
+            console.log(
+                "[RECONNECT] operação cancelada - transmissão alterada"
+            );
+            return;
+        }
+
         // Cria uma nova conexão
         player.src =
-            currentStream +
+            streamUrl +
             "?reconnect=" +
             Date.now();
 
@@ -1328,9 +1439,24 @@ async function reconnectStream(){
             "[RECONNECT] falha na tentativa"
         );
 
+        if(document.hidden){
+            reconnectPending = true;
+        }else{
+            retryNeeded = true;
+        }
+
     }finally{
 
         reconnectInProgress = false;
+
+        if(
+            retryNeeded &&
+            operationId === streamOperationId &&
+            !manualStop &&
+            currentStream === streamUrl
+        ){
+            scheduleReconnect("retry");
+        }
 
     }
 }
@@ -1350,6 +1476,12 @@ function scheduleReconnect(reason){
     }
 
     if(document.hidden){
+        reconnectPending = true;
+
+        console.log(
+            "[RECONNECT] pendente - página oculta"
+        );
+
         return;
     }
 
@@ -1365,6 +1497,8 @@ function scheduleReconnect(reason){
             reconnectStream();
 
         }, 5000);
+
+    reconnectPending = false;
 
     console.log(
         "[RECONNECT] agendada:",
@@ -1412,6 +1546,7 @@ player.addEventListener("ended", () => {
 player.addEventListener("playing", () => {
 
     streamPlaying = true;
+    reconnectPending = false;
 
     reconnectAttempts = 0;
 
