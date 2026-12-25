@@ -77,7 +77,11 @@ const sloganSchedule = {
     weekdays: [
         { time: "06:00", text: "A Rádio pra quem gosta de RAP" },
         { time: "12:00", text: "O melhor do Rap 24 horas" },
-        { time: "18:00", text: "Rap de verdade, sem parar" }
+        { time: "18:00", text: "Rap de verdade, sem parar" },
+        { time: "13:00", text: "A MELHOR DO BRASIL favelabeatsradio.com" },
+        { time: "17:00", text: "A RADIO PRA QUEM GOSTA DE RAP favelabeatsradio.com" },
+        { time: "20:00", text: "ACHOU É ESSA! A RADIO! favelabeatsradio.com" },
+        { time: "21:00", text: "A MAIOR PLAYLIST DE RAP NACIONAL DO BRASIL" }
     ],
 
     weekends: [
