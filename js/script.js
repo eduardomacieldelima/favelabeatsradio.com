@@ -764,15 +764,15 @@ async function updateMetadata(){
             "Dj. Duguetto no BITs";
 
         const displayTitle =
-            '<span class="music-prefix">Tocando agora</span>' +
+            '<span class="music-prefix"> TOCANDO AGORA</span>' +
 
-            '<span class="music-separator"> &gt;&gt;&gt;&gt; </span>' +
+            '<span class="music-separator">...  </span>' +
 
             '<span class="music-song">' +
             title +
             '</span>' +
 
-            '<span class="music-separator">  ***  </span>' +
+            '<span class="music-separator">  |  </span>' +
 
             '<span class="music-brand">' +
             '<span class="music-brand-radio">RADIO</span> ' +
@@ -785,7 +785,7 @@ async function updateMetadata(){
             'A Rádio pra quem gosta de RAP' +
             '</span>' +
 
-            '<span class="music-separator"> *** </span>';
+            '<span class="music-separator"> &gt;&gt;&gt; </span>';
 
 
         let totalListeners = 12;

@@ -175,7 +175,7 @@ h1{
     color:#8bff00;
     font-weight:700;
     font-style:italic;
-    font-size:21px;
+    font-size:22px;
     display:inline-block;
     flex:none;
 }
@@ -184,7 +184,7 @@ h1{
     color:#8bff00;
     font-weight:700;
     font-style:normal;
-    font-size:21px;
+    font-size:22px;
     display:inline-block;
     flex:none;
 }
@@ -193,7 +193,7 @@ h1{
     color:#c8ff00;
     font-weight:400;
     font-style:italic;
-    font-size:21px;
+    font-size:22px;
     margin-right:8px;
     white-space:pre;
     display:inline-block;
@@ -344,8 +344,8 @@ audio{
 }
 
 #volumeValue{
-    color:#00ff99;
-    font-size:20px;
+    color:#c8ff00;
+    font-size:19px;
     font-weight:600;
 }
 
