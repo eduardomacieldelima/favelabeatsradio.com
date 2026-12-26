@@ -77,12 +77,12 @@ const sloganSchedule = {
     weekdays: [
         { time: "06:00", text: "A Rádio pra quem gosta de RAP" },
         { time: "12:00", text: "O melhor do Rap 24 horas" },
-        { time: "18:00", text: "Rap de verdade, sem parar" },
+        { time: "18:00", text: "Rap de verdade, sem parar    favelabeatsradio.com" },
         { time: "13:00", text: "A MELHOR DO BRASIL  favelabeatsradio.com" },
         { time: "17:00", text: "A RADIO PRA QUEM GOSTA DE RAP  favelabeatsradio.com" },
-        { time: "20:00", text: "ACHOU É ESSA! A RADIO!  favelabeatsradio.com" },
-        { time: "21:00", text: "A MAIOR PLAYLIST DE RAP NACIONAL DO BRASIL" },
-        { time: "19:00", text: "A RADIO QUE NÃO PAGA COMÉDIA  favelabeatsradio.com" }
+        { time: "20:00", text: "ACHOU É ESSA! A RADIO!      favelabeatsradio.com" },
+        { time: "21:00", text: "A Maior Playlist de Rap Nacional do Brasil     favelabeatsradio.com" },
+        { time: "19:00", text: "A RADIO QUE NÃO PAGA COMÉDIA    favelabeatsradio.com" }
     ],
 
     weekends: [
@@ -91,7 +91,7 @@ const sloganSchedule = {
         { time: "20:00", text: "A Trilha Sonora da Quebrada" }
     ],
 
-    default: "A Rádio pra quem gosta de RAP"
+    default: "A Rádio pra quem gosta de RAP   favelabeatsradio.com"
 
 };
 
@@ -198,10 +198,10 @@ function updateScheduledMessages(){
     }
 
     const currentPrefix =
-        " " + getScheduledMessage(prefixSchedule);
+        getScheduledMessage(prefixSchedule);
 
     const currentSlogan =
-        getScheduledMessage(sloganSchedule) + "   ";
+        getScheduledMessage(sloganSchedule);
 
     let changed = false;
 
@@ -789,8 +789,8 @@ function startMusicInertia(){
     }
 
     let velocity = Math.max(
-        -3.5,
-        Math.min(3.5, musicDragVelocity)
+        -4.0,
+        Math.min(4.0, musicDragVelocity)
     );
 
     const friction = 0.965;
@@ -1045,24 +1045,23 @@ async function updateMetadata(){
             "Dj. Duguetto no BITs";
 
         const displayTitle =
-            '<span class="music-prefix"> ' +
+            '<span class="music-prefix">' +
             getScheduledMessage(prefixSchedule) +
             '</span>' +
 
-            '<span class="music-separator">...  </span>' +
-
+            '<span class="music-separator">... </span>' +
             '<span class="music-song">' +
             title +
             '</span>' +
 
-            '<span class="music-separator"> &lt;&lt;&lt;  </span>' +
+            '<span class="music-separator">  &lt;&lt;&lt;  </span>' +
 
             '<span class="music-brand">' +
             '<span class="music-brand-radio">RADIO</span> ' +
             '<span class="music-brand-name">FAVELA BEATS</span>' +
             '</span>' +
 
-            '<span class="music-separator"> &gt;&gt;&gt;  </span>' +
+            '<span class="music-separator">  &gt;&gt;&gt;  </span>' +
 
             '<span class="music-slogan">' +
             getScheduledMessage(sloganSchedule) +
