@@ -77,12 +77,12 @@ const sloganSchedule = {
     weekdays: [
         { time: "06:00", text: "A Rádio pra quem gosta de RAP" },
         { time: "12:00", text: "O melhor do Rap 24 horas" },
-        { time: "18:00", text: "Rap de verdade, sem parar    https://radiofavelabeats.com.br" },
-        { time: "13:00", text: "A MELHOR DO BRASIL  https://radiofavelabeats.com.br" },
-        { time: "17:00", text: "A RADIO PRA QUEM GOSTA DE RAP  https://radiofavelabeats.com.br" },
-        { time: "20:00", text: "ACHOU É ESSA! A RADIO!      https://radiofavelabeats.com.br" },
-        { time: "21:00", text: "A Maior Playlist de Rap Nacional do Brasil     https://radiofavelabeats.com.br" },
-        { time: "19:00", text: "A RADIO QUE NÃO PAGA COMÉDIA    https://radiofavelabeats.com.br" }
+        { time: "18:00", text: "Rap de verdade, sem parar       https://radiofavelabeats.com.br     " },
+        { time: "13:00", text: "A MELHOR DO BRASIL       https://radiofavelabeats.com.br     " },
+        { time: "17:00", text: "A RADIO PRA QUEM GOSTA DE RAP      https://radiofavelabeats.com.br     " },
+        { time: "20:00", text: "ACHOU É ESSA! A RADIO!       https://radiofavelabeats.com.br     " },
+        { time: "21:00", text: "A Maior Playlist de Rap Nacional do Brasil       https://radiofavelabeats.com.br    " },
+        { time: "19:00", text: "A RADIO QUE NÃO PAGA COMÉDIA       https://radiofavelabeats.com.br     " }
     ],
 
     weekends: [
@@ -91,7 +91,7 @@ const sloganSchedule = {
         { time: "20:00", text: "A Trilha Sonora da Quebrada" }
     ],
 
-    default: "A Rádio pra quem gosta de RAP   https://radiofavelabeats.com.br"
+    default: "A Rádio pra quem gosta de RAP     https://radiofavelabeats.com.br    "
 
 };
 
