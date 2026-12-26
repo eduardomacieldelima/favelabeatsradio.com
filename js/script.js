@@ -52,15 +52,14 @@ const prefixSchedule = {
 
     weekdays: [
         { time: "06:00", text: "TOCANDO AGORA" },
-        { time: "09:00", text: "NA PROGRAMAÇÃO" },
         { time: "12:00", text: "VOCÊ ESTÁ OUVINDO" },
         { time: "18:00", text: "NO AR" }
     ],
 
     weekends: [
-        { time: "08:00", text: "TOCANDO AGORA" },
-        { time: "12:00", text: "NA SUA RÁDIO" },
-        { time: "20:00", text: "A NOITE É NOSSA" }
+        { time: "06:00", text: "TOCANDO AGORA" },
+        { time: "12:00", text: "VOCÊ ESTÁ OUVINDO" },
+        { time: "18:00", text: "NO AR" }
     ],
 
     default: "TOCANDO AGORA"
@@ -75,23 +74,23 @@ const prefixSchedule = {
 const sloganSchedule = {
 
     weekdays: [
-        { time: "06:00", text: "A Rádio pra quem gosta de RAP" },
-        { time: "12:00", text: "O melhor do Rap 24 horas" },
+        { time: "06:00", text: "A Rádio Pra Quem Gosta de RAP       https://radiofavelabeats.com.br     " },
+        { time: "12:00", text: "O Melhor do Rap 24 horas de Porrada no seu Ouvido        https://radiofavelabeats.com.br     " },
         { time: "18:00", text: "Rap de verdade, sem parar       https://radiofavelabeats.com.br     " },
-        { time: "13:00", text: "A MELHOR DO BRASIL       https://radiofavelabeats.com.br     " },
-        { time: "17:00", text: "A RADIO PRA QUEM GOSTA DE RAP      https://radiofavelabeats.com.br     " },
-        { time: "20:00", text: "ACHOU É ESSA! A RADIO!       https://radiofavelabeats.com.br     " },
+        { time: "13:00", text: "Só Aqui Você Escuta as Pérolas dO Hip-Hop 7/24h   https://radiofavelabeats.com.br     " },
+        { time: "17:00", text: "A Radio Pra Quem Gosta de RAP      https://radiofavelabeats.com.br     " },
+        { time: "20:00", text: "Achou É Essa! A Rádio!       https://radiofavelabeats.com.br     " },
         { time: "21:00", text: "A Maior Playlist de Rap Nacional do Brasil       https://radiofavelabeats.com.br    " },
-        { time: "19:00", text: "A RADIO QUE NÃO PAGA COMÉDIA       https://radiofavelabeats.com.br     " }
+        { time: "19:00", text: "A Radio Que Não Paga Comédia       https://radiofavelabeats.com.br     " }
     ],
 
     weekends: [
-        { time: "08:00", text: "O SOM DA QUEBRADA" },
-        { time: "14:00", text: "A RÁDIO QUE REPRESENTA" },
-        { time: "20:00", text: "A Trilha Sonora da Quebrada" }
+        { time: "08:00", text: "O Som da Quebrada é Aqui       https://radiofavelabeats.com.br     " },
+        { time: "14:00", text: "A Rádio Que Representa       https://radiofavelabeats.com.br     " },
+        { time: "20:00", text: "A Trilha Sonora da Quebrada       https://radiofavelabeats.com.br     " }
     ],
 
-    default: "A Rádio pra quem gosta de RAP     https://radiofavelabeats.com.br    "
+    default: "A Rádio Pra Quem Gosta de RAP      https://radiofavelabeats.com.br     "
 
 };
 
