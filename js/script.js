@@ -74,31 +74,31 @@ const sloganSchedule = {
 
     weekdays: [
 
-        // MANHÃ — MARra, ATITUDE E AUTORIDADE
+        // MANHÃ — IDENTIDADE, MARRA E PERTENCIMENTO
         { time: "06:00", text: "Enquanto Uns Acordam, Nós Já Estamos no Comando!       https://radiofavelabeats.com.br     " },
         { time: "08:00", text: "Não É Pra Qualquer Um. É Pra Quem Conhece!       https://radiofavelabeats.com.br     " },
-        { time: "10:00", text: "Aqui Não Tem Ensaio. É Rap de Verdade!       https://radiofavelabeats.com.br     " },
+        { time: "10:00", text: "Quem Entende de Rap Não Precisa de Apresentação!       https://radiofavelabeats.com.br     " },
 
-        // TARDE — BATIDÃO E SUPERIORIDADE
+        // TARDE — AUTORIDADE, SUPERIORIDADE E INDEPENDÊNCIA
         { time: "12:00", text: "O Melhor do Rap. O Resto É Conversa!       https://radiofavelabeats.com.br     " },
         { time: "14:00", text: "Tem Quem Toca Rap. Aqui a Gente Representa!       https://radiofavelabeats.com.br     " },
-        { time: "16:00", text: "Não Seguimos Tendência. Nós Somos a Referência!       https://radiofavelabeats.com.br     " },
+        { time: "16:00", text: "Aqui Não Seguimos Tendência. Fazemos História!       https://radiofavelabeats.com.br     " },
 
-        // FINAL DE TARDE E NOITE — PESO E IDENTIDADE
+        // FINAL DE TARDE — GUETO, BATIDÃO E PERSONALIDADE
         { time: "18:00", text: "A Quebrada Tem Voz. E Aqui Ela Tem Volume!       https://radiofavelabeats.com.br     " },
         { time: "19:00", text: "A Rádio Que Não Paga Comédia       https://radiofavelabeats.com.br     " },
         { time: "20:00", text: "Achou? É Essa! A Rádio!       https://radiofavelabeats.com.br     " },
         { time: "21:00", text: "Se Não Aguenta o Grave, Não Mexe no Volume!       https://radiofavelabeats.com.br     " },
 
-        // NOITE E MADRUGADA — R&B, ROMANCE E NOSTALGIA
-        { time: "22:00", text: "A Noite É Nossa. O Sentimento Também!       https://radiofavelabeats.com.br     " },
-        { time: "23:00", text: "Quem Já Viveu, Sabe Que Tem Música Que Não Se Esquece!       https://radiofavelabeats.com.br     " },
-        { time: "00:00", text: "O Grave Dá Uma Trégua. O R&B Assume o Controle!       https://radiofavelabeats.com.br     " },
-        { time: "01:00", text: "Tem Saudade Que Só Uma Boa Música Consegue Explicar!       https://radiofavelabeats.com.br     " },
-        { time: "02:00", text: "Pra Quem Já Amou, Já Perdeu e Ainda Sabe Curtir!       https://radiofavelabeats.com.br     " },
-        { time: "03:00", text: "Os Clássicos Que Marcaram Sua História. Sem Discutir!       https://radiofavelabeats.com.br     " },
-        { time: "04:00", text: "Madrugada, R&B e Aquela Lembrança Que Não Sai da Cabeça!       https://radiofavelabeats.com.br     " },
-        { time: "05:00", text: "Porque Quem Tem Vivência Também Sabe Sentir!       https://radiofavelabeats.com.br     " }
+        // NOITE — OUTRA FREQUÊNCIA, A MESMA RESPONSABILIDADE
+        { time: "22:00", text: "A Noite É Nossa. O Som Também!       https://radiofavelabeats.com.br     " },
+        { time: "23:00", text: "Outra Frequência. A Mesma Responsa!       https://radiofavelabeats.com.br     " },
+        { time: "00:00", text: "R&B de Responsa. Groove de Primeira!       https://radiofavelabeats.com.br     " },
+        { time: "01:00", text: "Aqui o Ritmo Muda, Mas a Qualidade Não!       https://radiofavelabeats.com.br     " },
+        { time: "02:00", text: "Tem Espaço Pro Amor, Mas a Resenha É Muito Maior!       https://radiofavelabeats.com.br     " },
+        { time: "03:00", text: "Os Clássicos Nunca Saem de Moda. Quem Conhece, Sabe!       https://radiofavelabeats.com.br     " },
+        { time: "04:00", text: "Diminui a Pressa, Aumenta o Groove e Deixa o Som Fluir!       https://radiofavelabeats.com.br     " },
+        { time: "05:00", text: "O Bom Gosto Não Tem Hora Pra Acabar!       https://radiofavelabeats.com.br     " }
 
     ],
 
@@ -109,11 +109,11 @@ const sloganSchedule = {
         { time: "14:00", text: "A Rádio Que Representa       https://radiofavelabeats.com.br     " },
         { time: "20:00", text: "A Trilha Sonora da Quebrada       https://radiofavelabeats.com.br     " },
 
-        // FIM DE SEMANA — LOVE SESSION
-        { time: "22:00", text: "A Noite É Nossa. O Sentimento Também!       https://radiofavelabeats.com.br     " },
-        { time: "00:00", text: "O Grave Dá Uma Trégua. O R&B Assume o Controle!       https://radiofavelabeats.com.br     " },
-        { time: "02:00", text: "Pra Quem Já Amou, Já Perdeu e Ainda Sabe Curtir!       https://radiofavelabeats.com.br     " },
-        { time: "04:00", text: "Madrugada, R&B e Aquela Lembrança Que Não Sai da Cabeça!       https://radiofavelabeats.com.br     " }
+        // FIM DE SEMANA — OUTRA FREQUÊNCIA
+        { time: "22:00", text: "A Noite É Nossa. O Som Também!       https://radiofavelabeats.com.br     " },
+        { time: "00:00", text: "R&B de Responsa. Groove de Primeira!       https://radiofavelabeats.com.br     " },
+        { time: "02:00", text: "Tem Espaço Pro Amor, Mas a Resenha É Muito Maior!       https://radiofavelabeats.com.br     " },
+        { time: "04:00", text: "Diminui a Pressa, Aumenta o Groove e Deixa o Som Fluir!       https://radiofavelabeats.com.br     " }
 
     ],
 
