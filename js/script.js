@@ -111,7 +111,7 @@ const sloganSchedule = {
 
         // FIM DE SEMANA — OUTRA FREQUÊNCIA
         { time: "22:00", text: "O Ritmo Muda. A Qualidade Continua!                                                           https://radiofavelabeats.com.br                                                           " },
-        { time: "00:00", text: "O Lugar de Música de Responsa. Vai Segurando!                                                           https://radiofavelabeats.com.br                                                           " },
+        { time: "00:00", text: "O Lugar de Música de Responsa. Vai Segurando Mais Essa!                                                           https://radiofavelabeats.com.br                                                           " },
         { time: "02:00", text: "Música Boa Não Tem Horário. FAVELA BEATS O Lugar da Musica Boa!                                                           https://radiofavelabeats.com.br                                                           " },
         { time: "04:00", text: "A Trilha Sonora da Madrugada É Com Nós!                                                           https://radiofavelabeats.com.br                                                           " }
 
