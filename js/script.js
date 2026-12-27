@@ -50,18 +50,18 @@ let metadataFails = 0;
 const prefixSchedule = {
 
     weekdays: [
-        { time: "06:00", text: "TOCANDO AGORA" },
-        { time: "12:00", text: "VOCÊ ESTÁ OUVINDO" },
+        { time: "06:00", text: "NO AR" },
+        { time: "12:00", text: "NO AR" },
         { time: "18:00", text: "NO AR" }
     ],
 
     weekends: [
-        { time: "06:00", text: "TOCANDO AGORA" },
-        { time: "12:00", text: "VOCÊ ESTÁ OUVINDO" },
+        { time: "06:00", text: "NO AR" },
+        { time: "12:00", text: "NO AR" },
         { time: "18:00", text: "NO AR" }
     ],
 
-    default: "TOCANDO AGORA"
+    default: "NO AR"
 
 };
 
@@ -75,49 +75,49 @@ const sloganSchedule = {
     weekdays: [
 
         // MANHÃ — IDENTIDADE, MARRA E PERTENCIMENTO
-        { time: "06:00", text: "Enquanto Uns Acordam, Nós Já Estamos no Comando!       https://radiofavelabeats.com.br     " },
-        { time: "08:00", text: "Não É Pra Qualquer Um. É Pra Quem Conhece!       https://radiofavelabeats.com.br     " },
-        { time: "10:00", text: "Quem Entende de Rap Não Precisa de Apresentação!       https://radiofavelabeats.com.br     " },
+        { time: "06:00", text: "Enquanto Uns Acordam, Nós Já Estamos no Comando!   ***   https://radiofavelabeats.com.br   ***    " },
+        { time: "08:00", text: "Respeita! Aqui Só Toca Pesadão!   ***   https://radiofavelabeats.com.br   ***  " },
+        { time: "10:00", text: "Sem Freio, Sem Limite, Só Pedrada no Alto-Falante!   ***   https://radiofavelabeats.com.br   ***    " },
 
         // TARDE — AUTORIDADE, SUPERIORIDADE E INDEPENDÊNCIA
-        { time: "12:00", text: "O Melhor do Rap. O Resto É Conversa!       https://radiofavelabeats.com.br     " },
-        { time: "14:00", text: "Tem Quem Toca Rap. Aqui a Gente Representa!       https://radiofavelabeats.com.br     " },
-        { time: "16:00", text: "Aqui Não Seguimos Tendência. Fazemos História!       https://radiofavelabeats.com.br     " },
+        { time: "12:00", text: "FAVELA BEATS - O Melhor do Rap. O Resto É Conversa!   ***   https://radiofavelabeats.com.br   ***    " },
+        { time: "14:00", text: "Tem Quem Toca Rap. Aqui a Gente Representa!   ***   https://radiofavelabeats.com.br   ***    " },
+        { time: "16:00", text: "Aqui Nóis não Segue Tendência. Nóis Faz a História! FAVELA BEATS   ***   https://radiofavelabeats.com.br   ***    " },
 
         // FINAL DE TARDE — GUETO, BATIDÃO E PERSONALIDADE
-        { time: "18:00", text: "A Quebrada Tem Voz. E Aqui Ela Tem Volume!       https://radiofavelabeats.com.br     " },
-        { time: "19:00", text: "A Rádio Que Não Paga Comédia       https://radiofavelabeats.com.br     " },
-        { time: "20:00", text: "Achou? É Essa! A Rádio!       https://radiofavelabeats.com.br     " },
-        { time: "21:00", text: "Se Não Aguenta o Grave, Não Mexe no Volume!       https://radiofavelabeats.com.br     " },
+        { time: "18:00", text: "A Quebrada Tem Voz. E Aqui Ela Tem Volume!   ***   https://radiofavelabeats.com.br   ***    " },
+        { time: "19:00", text: "A Rádio Que Não Paga Comédia!   ***   https://radiofavelabeats.com.br   ***    " },
+        { time: "20:00", text: "Achou? É Essa! A Rádio!   ***   https://radiofavelabeats.com.br   ***    " },
+        { time: "21:00", text: "Aqui Não Tem Concorrência. Tem Referência!   ***   https://radiofavelabeats.com.br   ***    " },
 
         // NOITE — OUTRA FREQUÊNCIA, A MESMA RESPONSABILIDADE
-        { time: "22:00", text: "A Noite É Nossa. O Som Também!       https://radiofavelabeats.com.br     " },
-        { time: "23:00", text: "Outra Frequência. A Mesma Responsa!       https://radiofavelabeats.com.br     " },
-        { time: "00:00", text: "R&B de Responsa. Groove de Primeira!       https://radiofavelabeats.com.br     " },
-        { time: "01:00", text: "Aqui o Ritmo Muda, Mas a Qualidade Não!       https://radiofavelabeats.com.br     " },
-        { time: "02:00", text: "Tem Espaço Pro Amor, Mas a Resenha É Muito Maior!       https://radiofavelabeats.com.br     " },
-        { time: "03:00", text: "Os Clássicos Nunca Saem de Moda. Quem Conhece, Sabe!       https://radiofavelabeats.com.br     " },
-        { time: "04:00", text: "Diminui a Pressa, Aumenta o Groove e Deixa o Som Fluir!       https://radiofavelabeats.com.br     " },
-        { time: "05:00", text: "O Bom Gosto Não Tem Hora Pra Acabar!       https://radiofavelabeats.com.br     " }
+        { time: "22:00", text: "O Ritmo Muda. A Qualidade Continua!    ***    https://radiofavelabeats.com.br    ***     " },
+        { time: "23:00", text: "A Madrugada Tem Seu Ritmo... Deixa o R&B Te Envolver!   ***   https://radiofavelabeats.com.br   ***    " },
+        { time: "00:00", text: "Dos Clássicos às Novidades, Só Pedrada Sonora!   ***   https://radiofavelabeats.com.br   ***    " },
+        { time: "01:00", text: "O Ritmo Muda, Mas a Qualidade Não!   ***   https://radiofavelabeats.com.br   ***    " },
+        { time: "02:00", text: "As Pérolas do Hip-Hop Também Têm Seu Lugar Aqui!   ***   https://radiofavelabeats.com.br   ***    " },
+        { time: "03:00", text: "Os Clássicos Que Você procura Só Encontra Aqui!   ***   https://radiofavelabeats.com.br   ***    " },
+        { time: "04:00", text: "O Melhor do R&B Tá Aqui!   ***   https://radiofavelabeats.com.br   ***    " },
+        { time: "05:00", text: "O Bom Gosto Não Tem Hora Pra Acabar!   ***   https://radiofavelabeats.com.br   ***    " }
 
     ],
 
     weekends: [
 
         // FIM DE SEMANA — IDENTIDADE E BATIDÃO
-        { time: "08:00", text: "O Som da Quebrada é Aqui       https://radiofavelabeats.com.br     " },
-        { time: "14:00", text: "A Rádio Que Representa       https://radiofavelabeats.com.br     " },
-        { time: "20:00", text: "A Trilha Sonora da Quebrada       https://radiofavelabeats.com.br     " },
+        { time: "08:00", text: "O Som da Quebrada é Aqui!   ***   https://radiofavelabeats.com.br   ***  " },
+        { time: "14:00", text: "A Rádio Que Representa!   ***   https://radiofavelabeats.com.br   ***  " },
+        { time: "20:00", text: "FAVELA BEATS A Trilha Sonora das Quebradas   ***   https://radiofavelabeats.com.br   ***  " },
 
         // FIM DE SEMANA — OUTRA FREQUÊNCIA
-        { time: "22:00", text: "A Noite É Nossa. O Som Também!       https://radiofavelabeats.com.br     " },
-        { time: "00:00", text: "R&B de Responsa. Groove de Primeira!       https://radiofavelabeats.com.br     " },
-        { time: "02:00", text: "Tem Espaço Pro Amor, Mas a Resenha É Muito Maior!       https://radiofavelabeats.com.br     " },
-        { time: "04:00", text: "Diminui a Pressa, Aumenta o Groove e Deixa o Som Fluir!       https://radiofavelabeats.com.br     " }
+        { time: "22:00", text: "O Ritmo Muda. A Qualidade Continua!   ***   https://radiofavelabeats.com.br   ***  " },
+        { time: "00:00", text: "O Lugar de Música de Responsa. Vai Segurando!   ***   https://radiofavelabeats.com.br   ***  " },
+        { time: "02:00", text: "Música Boa Não Tem Horário. FAVELA BEATS O Lugar da Musica Boa!   ***   https://radiofavelabeats.com.br   ***  " },
+        { time: "04:00", text: "A Trilha Sonora da Madrugada É Com Nós!   ***   https://radiofavelabeats.com.br   ***  " }
 
     ],
 
-    default: "A Rádio Pra Quem Gosta de RAP      https://radiofavelabeats.com.br     "
+    default: "A Rádio Pra Quem Gosta de RAP!   ***   https://radiofavelabeats.com.br   ***  "
 
 };
 
@@ -1081,14 +1081,14 @@ async function updateMetadata(){
             title +
             '</span>' +
 
-            '<span class="music-separator">  &lt;&lt;&lt;  </span>' +
+            '<span class="music-separator">  &lt;&lt;&lt; </span>' +
 
             '<span class="music-brand">' +
             '<span class="music-brand-radio">RADIO</span> ' +
             '<span class="music-brand-name">FAVELA BEATS</span>' +
             '</span>' +
 
-            '<span class="music-separator">  &gt;&gt;&gt;  </span>' +
+            '<span class="music-separator"> &gt;&gt;&gt;  </span>' +
 
             '<span class="music-slogan">' +
             getScheduledMessage(sloganSchedule) +
