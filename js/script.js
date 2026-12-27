@@ -1,6 +1,62 @@
 console.log("SCRIPT INICIADO", Date.now());
 console.log("SCRIPT CARREGADO");                                                                           
-const player = document.getElementById("player");                                                          
+const player = document.getElementById("player");
+
+// =========================================================
+// AUTENTICAÇÃO DA SESSÃO DO NAVEGADOR
+// =========================================================
+
+async function ensureAuthSession(){
+
+    if(IS_LOCAL_TEST){
+        return true;
+    }
+
+    const requestSession = async () => {
+
+        try{
+
+            const response = await fetch("/auth/session", {
+                method: "GET",
+                credentials: "same-origin",
+                cache: "no-store"
+            });
+
+            return response.ok;
+
+        }catch(error){
+
+            console.error(
+                "[AUTH] falha ao validar sessão",
+                error
+            );
+
+            return false;
+        }
+    };
+
+    if(navigator.locks){
+
+        try{
+
+            return await navigator.locks.request(
+                "fbauth-session",
+                requestSession
+            );
+
+        }catch(error){
+
+            console.error(
+                "[AUTH] falha no controle de sessão",
+                error
+            );
+
+            return false;
+        }
+    }
+
+    return requestSession();
+}
                                                                                                            
 const IS_LOCAL_TEST =
     location.hostname === "localhost" ||
@@ -376,6 +432,7 @@ function stopStream(){
 }
 
 
+
 async function setStream(button, url){
 
     console.log("[SETSTREAM]", url);
@@ -419,6 +476,17 @@ async function setStream(button, url){
             return;
         }
 
+        // Valida a sessão antes de iniciar o áudio
+        const authReady = await ensureAuthSession();
+
+        if(!authReady){
+            throw new Error("[AUTH] sessão indisponível");
+        }
+
+        if(operationId !== streamOperationId || manualStop){
+            return;
+        }
+
         player.src =
             url + "?t=" + Date.now();
 
@@ -436,9 +504,24 @@ async function setStream(button, url){
             return;
         }
 
-        streamRetryTimer = setTimeout(() => {
+        console.error("[SETSTREAM] falha:", err);
+
+        streamRetryTimer = setTimeout(async () => {
 
             streamRetryTimer = null;
+
+            if(operationId !== streamOperationId || manualStop){
+                return;
+            }
+
+            // Valida novamente antes da tentativa de recuperação
+            const authReady = await ensureAuthSession();
+
+            if(!authReady){
+                console.error("[AUTH] sessão indisponível na tentativa de recuperação");
+                scheduleReconnect("auth");
+                return;
+            }
 
             if(operationId !== streamOperationId || manualStop){
                 return;
@@ -449,11 +532,14 @@ async function setStream(button, url){
 
             player.load();
 
-            player.play().catch(() => {});
+            player.play().catch(error => {
+                console.error("[SETSTREAM] recuperação falhou:", error);
+            });
 
         }, 300);
     }
 }
+
 
 
 player.addEventListener("pause", () => {
@@ -1446,6 +1532,24 @@ async function reconnectStream(){
         ){
             console.log(
                 "[RECONNECT] operação cancelada - transmissão alterada"
+            );
+            return;
+        }
+
+        // Valida a sessão antes de restabelecer o áudio
+        const authReady = await ensureAuthSession();
+
+        if(!authReady){
+            throw new Error("[AUTH] sessão indisponível na reconexão");
+        }
+
+        if(
+            operationId !== streamOperationId ||
+            manualStop ||
+            currentStream !== streamUrl
+        ){
+            console.log(
+                "[RECONNECT] operação cancelada após validação"
             );
             return;
         }
