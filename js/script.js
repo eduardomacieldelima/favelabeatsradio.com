@@ -1473,17 +1473,6 @@ async function reconnectStream(){
         return;
     }
 
-    if(document.hidden){
-
-        reconnectPending = true;
-
-        console.log(
-            "[RECONNECT] pendente - página oculta"
-        );
-
-        return;
-    }
-
     if(reconnectInProgress){
         console.log("[RECONNECT] já existe uma reconexão em andamento");
         return;
@@ -1513,17 +1502,6 @@ async function reconnectStream(){
         await new Promise(
             resolve => setTimeout(resolve, 1000)
         );
-
-        if(document.hidden){
-
-            reconnectPending = true;
-
-            console.log(
-                "[RECONNECT] pendente - tela apagada durante a tentativa"
-            );
-
-            return;
-        }
 
         if(
             operationId !== streamOperationId ||
@@ -1574,11 +1552,7 @@ async function reconnectStream(){
             "[RECONNECT] falha na tentativa"
         );
 
-        if(document.hidden){
-            reconnectPending = true;
-        }else{
-            retryNeeded = true;
-        }
+        retryNeeded = true;
 
     }finally{
 
@@ -1607,16 +1581,6 @@ function scheduleReconnect(reason){
     }
 
     if(!currentStream){
-        return;
-    }
-
-    if(document.hidden){
-        reconnectPending = true;
-
-        console.log(
-            "[RECONNECT] pendente - página oculta"
-        );
-
         return;
     }
 
