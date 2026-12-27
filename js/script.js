@@ -110,7 +110,7 @@ const sloganSchedule = {
         { time: "20:00", text: "FAVELA BEATS A Trilha Sonora das Quebradas   ***   https://radiofavelabeats.com.br   ***  " },
 
         // FIM DE SEMANA — OUTRA FREQUÊNCIA
-        { time: "22:00", text: "O Ritmo Muda. A Qualidade Continua!   ***   https://radiofavelabeats.com.br   ***  " },
+        { time: "22:00", text: "O Ritmo Muda. A Qualidade Continua!                                                           https://radiofavelabeats.com.br                                                           " },
         { time: "00:00", text: "O Lugar de Música de Responsa. Vai Segurando!   ***   https://radiofavelabeats.com.br   ***  " },
         { time: "02:00", text: "Música Boa Não Tem Horário. FAVELA BEATS O Lugar da Musica Boa!   ***   https://radiofavelabeats.com.br   ***  " },
         { time: "04:00", text: "A Trilha Sonora da Madrugada É Com Nós!   ***   https://radiofavelabeats.com.br   ***  " }
@@ -1077,22 +1077,22 @@ async function updateMetadata(){
             '</span>' +
 
             '<span class="music-separator">... </span>' +
-            '<span class="music-song">' +
-            title +
-            '</span>' +
+            '<span class="music-song"> ' +
+             title +
+            '</span>   ' +
 
-            '<span class="music-separator">  &lt;&lt;&lt; </span>' +
+            '<span class="music-separator">   &lt;&lt;&lt; </span>' +
 
             '<span class="music-brand">' +
             '<span class="music-brand-radio">RADIO</span> ' +
             '<span class="music-brand-name">FAVELA BEATS</span>' +
             '</span>' +
 
-            '<span class="music-separator"> &gt;&gt;&gt;  </span>' +
+            '<span class="music-separator"> &gt;&gt;&gt;   </span>' +
 
             '<span class="music-slogan">' +
             getScheduledMessage(sloganSchedule) +
-            '   </span>' +
+            '     </span>' +
 
             '<span class="music-separator">  </span>';
 
